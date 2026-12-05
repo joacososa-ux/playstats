@@ -671,7 +671,7 @@ const nid=()=>Math.random().toString(36).slice(2,9);
 function migrate(r){if(r&&r.groups&&r.groups.length)return r;const g={id:nid(),name:'Mi grupo',...blank()};if(r&&r.games){g.friends=r.friends||[];g.games=r.games}return{groups:[g],cur:g.id}}
 let S=null;function setS(){S=R.groups.find(g=>g.id===R.cur)||R.groups[0]||null;if(S)R.cur=S.id}
 let USER=null,authChecked=false,ready=false,loginErr='',subs={},tms={};
-const APP_V='28-nov-2026 · o';
+const APP_V='5-dic-2026 · p';
 const isAdminOf=g=>!!(g&&USER&&(g.owner===USER.uid||(g.admins||[]).includes(USER.uid)));
 const canEdit=()=>isAdminOf(S);
 let toastT=null;
@@ -1310,7 +1310,7 @@ function newGame(){
 <div class="row2">${g.step>0?`<button class="ghost" onclick="ngStep(-1)">Atrás</button>`:`<button class="ghost" onclick="go({s:'home',g:null,ng:null})">Cancelar</button>`}${g.step<4?`<button class="pri" onclick="ngStep(1)">Siguiente</button>`:`<button class="pri" onclick="createGame()">Crear juego</button>`}</div>`}
 /* ===== Asistente de IA (botón flotante) ===== */
 const IA_API='https://playstats-ia.joacososa01.workers.dev';
-let AI={open:false,text:'',busy:false,res:null,src:'',err:'',fab:null};
+let AI={why:'',open:false,text:'',busy:false,res:null,src:'',err:'',fab:null};
 const AI_EX=['Mario Kart, solo copas, sin empates','Truco: ligas y copas, 2 puntos por ganar','Tenis de mesa, todo contra todos, 3-1-0'];
 const AI_EMO={'🏎️':/kart|carrer|racing|f1|formula|auto|gran turismo|forza/,'🏀':/basket|b[aá]squet|nba/,'♟️':/ajedrez|chess/,'🃏':/truco|cartas|poker|p[oó]ker|uno\b/,'🎲':/dados|ludo|monopoly/,'🏓':/ping|pong|tenis de mesa/,'🥊':/box|pelea|mortal|tekken|smash|street fighter|ufc/,'🎱':/pool|billar/,'🎯':/dardos|tiro|puntería/,'🧩':/puzzle|rompecabezas|tetris/,'🚀':/espacio|cohete|among/};
 function aiClean(o){if(!o||typeof o!=='object')return null;
@@ -1335,8 +1335,8 @@ async function aiAsk(){const text=AI.text.trim();if(text.length<3||AI.busy)retur
   let res=null,src='ia';
   try{const tok=await FB.token(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),14000);
     const r=await fetch(IA_API,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({text}),signal:ac.signal});clearTimeout(to);
-    if(!r.ok)throw new Error(String(r.status));res=aiClean((await r.json()).game);if(!res)throw 0}
-  catch(e){src='local';res=aiLocal(text)}
+    if(!r.ok){let d='';try{const j=await r.json();d=(j.detail||j.error||'')}catch(x){}throw new Error('Worker '+r.status+(d?': '+d:''))}res=aiClean((await r.json()).game);if(!res)throw new Error('respuesta vacía')}
+  catch(e){src='local';AI.why=e&&e.name==='AbortError'?'tardó demasiado':(e&&e.message==='Failed to fetch'?'no se pudo conectar (red o permisos CORS)':String(e&&e.message||e));res=aiLocal(text)}
   AI.busy=false;AI.src=src;AI.res=res;if(!res)AI.err='No pude entender el nombre del juego. Probá con algo como: "Mario Kart, solo copas, sin empates".';aiDraw()}
 function aiMk(){const g=AI.res;if(!g)return;const id=mkGame(g);if(!id){AI.err='Ya hay un juego con ese nombre en el grupo. Cambiá el texto o ajustalo a mano.';aiDraw();return}
   aiClose();toast('¡Juego creado! Ahora agregá jugadores a la tabla.');go({s:'game',g:id,tab:'table',ng:null})}
@@ -1353,7 +1353,7 @@ function aiDraw(){let el=$('aisheet');
   const ta=el&&el.querySelector('textarea');if(ta)AI.text=ta.value;
   const html=`<div class="mbg aibg" onclick="aiClose()"></div><div class="aisp" role="dialog" aria-label="Asistente de PlayStats"><div class="aihd"><span class="aiav"><img src="icon-192.png" alt=""></span><div><b>Asistente</b><small>Contame de qué juego querés hacer torneos</small></div><button class="ghost" onclick="aiClose()" aria-label="Cerrar">✕</button></div>
 ${g?`<div class="aires"><button class="big b-cg" style="--ga:${g.color};margin:0;pointer-events:none" tabindex="-1"><span class="em">${esc(g.e)}</span><span class="disp">${esc(g.n)}</span><small>${esc(rule)}</small></button>
-<p class="note" style="margin:8px 2px">${AI.src==='ia'?'✨ Armado con IA. Revisalo antes de crear.':'Modo básico: la IA no respondió, así que lo armé con reglas simples. Revisalo antes de crear.'}</p>
+<p class="note" style="margin:8px 2px">${AI.src==='ia'?'✨ Armado con IA. Revisalo antes de crear.':'Modo básico: la IA no respondió (${esc(AI.why||'sin detalle')}), así que lo armé con reglas simples. Revisalo antes de crear.'}</p>
 ${AI.err?`<p class="warn">${esc(AI.err)}</p>`:''}${dup?'<p class="warn">Ya hay un juego con ese nombre en el grupo.</p>':''}
 <div class="row2"><button class="ghost" onclick="AI.res=null;AI.err='';aiDraw()">Cambiar texto</button><button onclick="aiAdjust()">Ajustar a mano</button></div><button class="pri" style="width:100%;margin-top:8px" ${dup?'disabled':''} onclick="aiMk()">Crear juego</button></div>`
 :`<textarea class="in" id="aitx" rows="3" maxlength="400" placeholder="Ej: Mario Kart, solo copas, sin empates, 1 punto por victoria" oninput="AI.text=this.value" ${AI.busy?'disabled':''}>${esc(AI.text)}</textarea>
