@@ -623,31 +623,6 @@ body.cg{--acc2:var(--acc);background:radial-gradient(900px 520px at 85% -8%,colo
 .ngp{display:flex;gap:6px;margin:4px 0 14px}.ngp i{flex:1;height:5px;border-radius:3px;background:var(--line)}.ngp i.on{background:var(--acc)}
 .ngemo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ngemo button{min-height:44px;font-size:22px;padding:0}.ngemo button.on{outline:2px solid var(--acc)}
 .tabs.col{flex-direction:column;align-items:stretch}.tabs.col button{text-align:left}
-
-/* ---- asistente: botón flotante ---- */
-.aifab{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 96px);width:60px;height:60px;border-radius:50%;padding:0;border:2px solid var(--acc);background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent);display:grid;place-items:center;cursor:pointer;transition:opacity .2s,transform .2s;animation:aifl 3.6s ease-in-out infinite}
-.aifab.hid{opacity:0;pointer-events:none;transform:scale(.6)}
-.aifab .aiimg{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:block}.aifab .aiimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.32);display:block}
-.aifab .aiw{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--acc);opacity:0;pointer-events:none}
-.aifab.pop{animation:aipop .42s cubic-bezier(.3,1.6,.5,1)}
-.aifab.pop .aiimg{animation:aiwob .42s ease-out}
-.aifab.pop .aiw{animation:aiwave .55s ease-out}
-@keyframes aifl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes aipop{0%{transform:scale(1)}30%{transform:scale(.8)}65%{transform:scale(1.14)}100%{transform:scale(1)}}
-@keyframes aiwob{0%{transform:rotate(0)}30%{transform:rotate(-14deg)}65%{transform:rotate(10deg)}100%{transform:rotate(0)}}
-@keyframes aiwave{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
-@media (prefers-reduced-motion:reduce){.aifab,.aifab.pop,.aifab.pop .aiimg{animation:none}.aifab.pop .aiw{animation:none}}
-#aisheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-#aisheet>*{pointer-events:auto}
-.aibg{position:fixed;inset:0;z-index:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);animation:fadeIn .2s ease-out}
-.aisp{position:relative;z-index:1;width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px);animation:aiup .3s cubic-bezier(.2,.9,.3,1)}
-@keyframes aiup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.aihd{display:flex;align-items:center;gap:12px;margin-bottom:12px}.aihd>div{flex:1;min-width:0}.aihd b{display:block;font:700 18px var(--hd);text-transform:uppercase}.aihd small{color:var(--mut);font-size:12px}
-.aiav{width:44px;height:44px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid var(--acc);flex:none}.aiav img{width:100%;height:100%;object-fit:cover;transform:scale(1.32);display:block}
-.aisp textarea.in{resize:none;min-height:84px;font:inherit}
-.aiex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.aiex button{min-height:0;padding:6px 10px;font-size:12px;border-radius:999px;background:rgba(255,255,255,.06)}
-.aidots{display:inline-flex;gap:3px;vertical-align:middle}.aidots i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:aid 1s infinite}.aidots i:nth-child(2){animation-delay:.15s}.aidots i:nth-child(3){animation-delay:.3s}
-@keyframes aid{0%,80%,100%{opacity:.25}40%{opacity:1}}
 </style>
 </head>
 <body>
@@ -671,7 +646,7 @@ const nid=()=>Math.random().toString(36).slice(2,9);
 function migrate(r){if(r&&r.groups&&r.groups.length)return r;const g={id:nid(),name:'Mi grupo',...blank()};if(r&&r.games){g.friends=r.friends||[];g.games=r.games}return{groups:[g],cur:g.id}}
 let S=null;function setS(){S=R.groups.find(g=>g.id===R.cur)||R.groups[0]||null;if(S)R.cur=S.id}
 let USER=null,authChecked=false,ready=false,loginErr='',subs={},tms={};
-const APP_V='5-dic-2026 · p';
+const APP_V='5-dic-2026 · q';
 const isAdminOf=g=>!!(g&&USER&&(g.owner===USER.uid||(g.admins||[]).includes(USER.uid)));
 const canEdit=()=>isAdminOf(S);
 let toastT=null;
@@ -1308,66 +1283,6 @@ function newGame(){
 <div class="ngp">${[0,1,2,3,4].map(i=>`<i class="${i<=g.step?'on':''}"></i>`).join('')}</div>
 <div class="card"><h3>${Q}</h3><div style="margin-top:12px">${b}</div></div>
 <div class="row2">${g.step>0?`<button class="ghost" onclick="ngStep(-1)">Atrás</button>`:`<button class="ghost" onclick="go({s:'home',g:null,ng:null})">Cancelar</button>`}${g.step<4?`<button class="pri" onclick="ngStep(1)">Siguiente</button>`:`<button class="pri" onclick="createGame()">Crear juego</button>`}</div>`}
-/* ===== Asistente de IA (botón flotante) ===== */
-const IA_API='https://playstats-ia.joacososa01.workers.dev';
-let AI={why:'',open:false,text:'',busy:false,res:null,src:'',err:'',fab:null};
-const AI_EX=['Mario Kart, solo copas, sin empates','Truco: ligas y copas, 2 puntos por ganar','Tenis de mesa, todo contra todos, 3-1-0'];
-const AI_EMO={'🏎️':/kart|carrer|racing|f1|formula|auto|gran turismo|forza/,'🏀':/basket|b[aá]squet|nba/,'♟️':/ajedrez|chess/,'🃏':/truco|cartas|poker|p[oó]ker|uno\b/,'🎲':/dados|ludo|monopoly/,'🏓':/ping|pong|tenis de mesa/,'🥊':/box|pelea|mortal|tekken|smash|street fighter|ufc/,'🎱':/pool|billar/,'🎯':/dardos|tiro|puntería/,'🧩':/puzzle|rompecabezas|tetris/,'🚀':/espacio|cohete|among/};
-function aiClean(o){if(!o||typeof o!=='object')return null;
-  const n=String(o.name||o.n||'').replace(/["<>]/g,'').trim().slice(0,20);if(n.length<2)return null;
-  const draw=o.draw!==false&&o.draw!=='false',num=(x,mn,mx,d)=>{x=parseInt(x);return isNaN(x)?d:Math.max(mn,Math.min(mx,x))};
-  const e=NG_EMO.includes(o.emoji)?o.emoji:'🎮',col=NG_COL.includes(o.color)?o.color:NG_COL[(n.length*7+n.charCodeAt(0))%NG_COL.length];
-  return{n,e,color:col,modes:['liga','copa','both'].includes(o.modes)?o.modes:'both',draw,pw:num(o.win_points??o.pw,1,10,draw?3:1),pd:draw?num(o.draw_points??o.pd,0,5,1):0}}
-function aiLocal(text){const t=text.toLowerCase();
-  const nd=/sin empate|no (?:hay|se puede|existen?) empat|no empat|siempre (?:hay )?(?:un )?ganador/.test(t);
-  const cu=/copa|eliminatoria|llaves/.test(t),li=/liga|torneo|todos contra todos|todo contra todos/.test(t),both=/ambas|los dos|ligas y copas|copas y ligas/.test(t);
-  const modes=both||(cu&&li)?'both':cu&&!li?'copa':li&&!cu?'liga':'both';
-  let pw=nd?1:3,pd=nd?0:1,m;
-  if(m=t.match(/\b(\d{1,2})\s*-\s*(\d)\s*-\s*0\b/)){pw=+m[1];pd=+m[2]}
-  if(m=t.match(/(\d{1,2})\s*(?:pts?|puntos?)?\s*(?:por|x|al|la)\s*(?:victoria|ganar|gana|ganado)/))pw=+m[1];
-  if(!nd&&(m=t.match(/(\d)\s*(?:pts?|puntos?)?\s*(?:por|x)\s*empate/)))pd=+m[1];
-  let nm_='';m=text.match(/(?:torneos?|ligas?|copas?|juego|jugar(?:\s+al?)?|campeonato)\s+(?:de|del|llamado)?\s*([^,.;\n]+?)(?=\s+(?:con|sin|solo|solamente|y|en|para|donde|que|cada|de\s+\d|\d)\b|[,.;\n]|$)/i);
-  nm_=(m?m[1]:text.split(/[,.;\n]| con | sin | solo /i)[0]).replace(/^(?:quiero|queremos|crear|armar|hacer|un|una|el|la|los|las|al|de|del|juego|torneo)\s+/gi,'').replace(/^(?:quiero|queremos|crear|armar|hacer|un|una|el|la|al|de|del|juego|torneo)\s+/gi,'').trim();
-  if(nm_&&nm_===nm_.toLowerCase())nm_=nm_.replace(/(^|\s)(\S)/g,(a,b,c)=>b+c.toUpperCase());
-  let e='🎮';for(const k in AI_EMO)if(AI_EMO[k].test(t)){e=k;break}
-  return aiClean({name:nm_,emoji:e,modes,draw:!nd,win_points:Math.max(1,Math.min(10,pw)),draw_points:pd})}
-async function aiAsk(){const text=AI.text.trim();if(text.length<3||AI.busy)return;AI.busy=true;AI.res=null;AI.err='';aiDraw();
-  let res=null,src='ia';
-  try{const tok=await FB.token(),ac=new AbortController(),to=setTimeout(()=>ac.abort(),14000);
-    const r=await fetch(IA_API,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok},body:JSON.stringify({text}),signal:ac.signal});clearTimeout(to);
-    if(!r.ok){let d='';try{const j=await r.json();d=(j.detail||j.error||'')}catch(x){}throw new Error('Worker '+r.status+(d?': '+d:''))}res=aiClean((await r.json()).game);if(!res)throw new Error('respuesta vacía')}
-  catch(e){src='local';AI.why=e&&e.name==='AbortError'?'tardó demasiado':(e&&e.message==='Failed to fetch'?'no se pudo conectar (red o permisos CORS)':String(e&&e.message||e));res=aiLocal(text)}
-  AI.busy=false;AI.src=src;AI.res=res;if(!res)AI.err='No pude entender el nombre del juego. Probá con algo como: "Mario Kart, solo copas, sin empates".';aiDraw()}
-function aiMk(){const g=AI.res;if(!g)return;const id=mkGame(g);if(!id){AI.err='Ya hay un juego con ese nombre en el grupo. Cambiá el texto o ajustalo a mano.';aiDraw();return}
-  aiClose();toast('¡Juego creado! Ahora agregá jugadores a la tabla.');go({s:'game',g:id,tab:'table',ng:null})}
-function aiAdjust(){const g=AI.res;if(!g)return;v.ng={step:4,n:g.n,e:g.e,modes:g.modes,draw:g.draw,pw:g.pw,pd:g.pd,color:g.color,err:''};aiClose();go({s:'newgame'})}
-function aiOpen(){AI.open=true;AI.res=null;AI.err='';aiDraw()}
-function aiClose(){AI.open=false;AI.busy=false;aiDraw()}
-function aiTap(){const f=$('aifab');if(!f)return;f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){aiOpen();return}
-  setTimeout(aiOpen,330)}
-function aiDraw(){let el=$('aisheet');
-  if(!AI.open){if(el)el.remove();return}
-  const g=AI.res,dup=g&&gms().some(x=>gname(x).toLowerCase()===g.n.toLowerCase());
-  const rule=g?`${g.modes==='liga'?'Solo ligas':g.modes==='copa'?'Solo copas':'Ligas y copas'} · ${g.pw} por victoria${g.draw?' · '+g.pd+' por empate':' · sin empates'}`:'';
-  const ta=el&&el.querySelector('textarea');if(ta)AI.text=ta.value;
-  const html=`<div class="mbg aibg" onclick="aiClose()"></div><div class="aisp" role="dialog" aria-label="Asistente de PlayStats"><div class="aihd"><span class="aiav"><img src="icon-192.png" alt=""></span><div><b>Asistente</b><small>Contame de qué juego querés hacer torneos</small></div><button class="ghost" onclick="aiClose()" aria-label="Cerrar">✕</button></div>
-${g?`<div class="aires"><button class="big b-cg" style="--ga:${g.color};margin:0;pointer-events:none" tabindex="-1"><span class="em">${esc(g.e)}</span><span class="disp">${esc(g.n)}</span><small>${esc(rule)}</small></button>
-<p class="note" style="margin:8px 2px">${AI.src==='ia'?'✨ Armado con IA. Revisalo antes de crear.':'Modo básico: la IA no respondió (${esc(AI.why||'sin detalle')}), así que lo armé con reglas simples. Revisalo antes de crear.'}</p>
-${AI.err?`<p class="warn">${esc(AI.err)}</p>`:''}${dup?'<p class="warn">Ya hay un juego con ese nombre en el grupo.</p>':''}
-<div class="row2"><button class="ghost" onclick="AI.res=null;AI.err='';aiDraw()">Cambiar texto</button><button onclick="aiAdjust()">Ajustar a mano</button></div><button class="pri" style="width:100%;margin-top:8px" ${dup?'disabled':''} onclick="aiMk()">Crear juego</button></div>`
-:`<textarea class="in" id="aitx" rows="3" maxlength="400" placeholder="Ej: Mario Kart, solo copas, sin empates, 1 punto por victoria" oninput="AI.text=this.value" ${AI.busy?'disabled':''}>${esc(AI.text)}</textarea>
-<div class="aiex">${AI_EX.map((x,i)=>`<button onclick="AI.text=AI_EX[${i}];aiDraw()">${esc(x)}</button>`).join('')}</div>
-${AI.err?`<p class="warn">${esc(AI.err)}</p>`:''}
-<button class="pri" style="width:100%;margin-top:10px" ${AI.busy?'disabled':''} onclick="aiAsk()">${AI.busy?'<span class="aidots"><i></i><i></i><i></i></span> Pensando…':'Armar mi juego'}</button>`}</div>`;
-  if(!el){el=document.createElement('div');el.id='aisheet';document.body.appendChild(el)}
-  el.innerHTML=html;if(!g&&!AI.busy){const t=el.querySelector('textarea');if(t&&!AI.text)t.focus()}}
-function aiSync(){const show=!!(USER&&ready&&S&&ME&&canEdit()&&!$('champ')&&!document.querySelector('.imged'));
-  let f=$('aifab');
-  if(!show){if(f)f.remove();if(AI.open){AI.open=false;aiDraw()}return}
-  if(!f){f=document.createElement('button');f.id='aifab';f.className='aifab';f.setAttribute('aria-label','Abrir el asistente');f.onclick=aiTap;f.innerHTML='<span class="aiimg"><img src="icon-192.png" alt=""></span><i class="aiw"></i>';document.body.appendChild(f)}
-  f.classList.toggle('hid',!!AI.open)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&AI.open)aiClose()});
 function brawlMatch(m,i,t,dn){
   const dup=m.pa&&m.pb&&m.pa===m.pb;
   const side=(p,k,kk)=>`<div class="bp"><span class="n">${nm(p)}</span><select class="in" aria-label="Puesto" ${t.done?'disabled':''} onchange="setB(${i},'${k}',this.value)"><option value="">Puesto</option>${[1,2,3,4].map(n=>`<option value="${n}" ${m[k]===n?'selected':''}>${n}°</option>`).join('')}</select><div class="ko">KOs<b class="kv">${m[kk]}</b><span class="stp"><button aria-label="Más KOs" ${t.done?'disabled':''} onclick="koStep(${i},'${kk}',1)">▲</button><button aria-label="Menos KOs" ${t.done?'disabled':''} onclick="koStep(${i},'${kk}',-1)">▼</button></span></div></div>`;
@@ -1964,7 +1879,6 @@ function render(reset){RN++;
   window.scrollTo(0,y);
   {const bs=document.querySelector('.brs');if(bs)brScroll(bs)}
   try{cosCheck()}catch(e){}
-  try{aiSync()}catch(e){}
   {const o=document.getElementById('champ');if(o)o.remove();if(CHAMP&&ready&&USER){document.body.insertAdjacentHTML('beforeend',champHTML());CHAMP.seen=true}}
   if(crWanted()&&Date.now()-crLast>25000)setTimeout(()=>crSync(false),50);
   if(v.vsc&&v.s==='vitrina'){const e=document.querySelector('.vsw');const c=e&&e.children[+e.dataset.start||0];if(c)window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-12);v.vsc=false}
@@ -1988,7 +1902,6 @@ const firebaseConfig = {
 const app=initializeApp(firebaseConfig);const auth=getAuth(app);const fs=getFirestore(app);
 const genCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=a[Math.floor(Math.random()*a.length)];return c};
 window.FB={
-  token:async()=>auth.currentUser?auth.currentUser.getIdToken():null,
   login:()=>signInWithPopup(auth,new GoogleAuthProvider()),
   logout:()=>signOut(auth),
   getProfile:async uid=>{const s=await getDoc(doc(fs,'profiles',uid));return s.exists()?s.data():null},
