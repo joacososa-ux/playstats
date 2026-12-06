@@ -623,6 +623,32 @@ body.cg{--acc2:var(--acc);background:radial-gradient(900px 520px at 85% -8%,colo
 .ngp{display:flex;gap:6px;margin:4px 0 14px}.ngp i{flex:1;height:5px;border-radius:3px;background:var(--line)}.ngp i.on{background:var(--acc)}
 .ngemo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ngemo button{min-height:44px;font-size:22px;padding:0}.ngemo button.on{outline:2px solid var(--acc)}
 .tabs.col{flex-direction:column;align-items:stretch}.tabs.col button{text-align:left}
+
+.edb{position:absolute;right:10px;top:10px;z-index:2;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(10,8,16,.62);color:#fff;font:600 13px inherit;display:inline-flex;align-items:center;gap:6px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.edb.ab{right:auto;top:auto;left:76px;bottom:2px;min-height:34px;width:34px;padding:0;justify-content:center;background:var(--acc);color:var(--acc-tx);border:2px solid var(--bg);font-size:15px}
+.ppl{cursor:pointer}
+[data-pp]{cursor:pointer}
+
+.prr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+h3+.prr,.prr:first-child{border-top:0}
+.prr .who{display:flex;align-items:center;gap:12px;min-width:0;cursor:pointer}
+.prr .wt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.prr .wt b{font:700 16px var(--hd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.prr .wt small{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;margin:0}
+.prr .acts{display:flex;gap:6px;align-items:center}
+.prr .sub{grid-column:1/-1}
+button.sm{min-height:38px;padding:0 12px;font-size:13px}
+button.sm.on{border-color:var(--acc);color:var(--acc)}
+.cnt{display:inline-block;margin-left:8px;min-width:22px;padding:1px 7px;border-radius:99px;background:var(--panel2);color:var(--mut);font:700 12px var(--hd);text-align:center;vertical-align:middle}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px}.dot.on{background:var(--acc)}
+.pxs{display:flex;gap:6px}.prow .x.on{border-color:var(--acc);color:var(--acc)}
+.prow .kp4 div{padding:6px 2px}.prow .kp4 b{font-size:19px}
+.lid b{color:var(--tx)}
+.gcd .mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mchip{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--panel2);color:var(--tx)}
+.invb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--panel2);font-size:13px;color:var(--mut)}
+.invb b{color:var(--tx);letter-spacing:.12em;margin-left:4px}.invb .acts{display:flex;gap:6px}
+.morb{width:100%;margin-top:10px}
 </style>
 <style>#cp-root,#cp-root *{box-sizing:border-box}
 .cp-full{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#0d0a12;color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif;display:flex;justify-content:center}
@@ -703,7 +729,7 @@ const nid=()=>Math.random().toString(36).slice(2,9);
 function migrate(r){if(r&&r.groups&&r.groups.length)return r;const g={id:nid(),name:'Mi grupo',...blank()};if(r&&r.games){g.friends=r.friends||[];g.games=r.games}return{groups:[g],cur:g.id}}
 let S=null;function setS(){S=R.groups.find(g=>g.id===R.cur)||R.groups[0]||null;if(S)R.cur=S.id}
 let USER=null,authChecked=false,ready=false,loginErr='',subs={},tms={};
-const APP_V='6-dic-2026 · r';
+const APP_V='6-dic-2026 · t';
 const isAdminOf=g=>!!(g&&USER&&(g.owner===USER.uid||(g.admins||[]).includes(USER.uid)));
 const canEdit=()=>isAdminOf(S);
 let toastT=null;
@@ -739,16 +765,19 @@ async function invAct(op,id){const inv=INV.find(i=>i.id===id);if(!inv)return;
 function social(){const me=USER.uid;
   const inc=FR.filter(f=>f.status==='pending'&&f.to===me),out=FR.filter(f=>f.status==='pending'&&f.from===me),ok=FR.filter(f=>f.status==='accepted');
   const o=f=>f.users.find(u=>u!==me),nk=u=>esc('@'+memberNick(u));
-  const row=(l,r)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;flex-wrap:wrap"><b>${l}</b><span style="display:flex;gap:6px;flex-wrap:wrap">${r}</span></div>`;
+  const avU=(u,sz)=>{const L=lookOf(u),ch=esc(memberNick(u)).slice(0,1).toUpperCase();return `<span class="avx" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.46)}px${L.color?';--ac:'+L.color:''}">${L.av?`<img src="${L.av}" alt="">`:ch}</span>`};
+  const prr=(u,sub,acts,go)=>`<div class="prr"><div class="who"${go?` onclick="${go}"`:''}>${avU(u,42)}<div class="wt"><b>${nk(u)}</b>${sub?`<small>${sub}</small>`:''}</div></div><div class="acts">${acts}</div></div>`;
+  const row=(l,sub,r)=>`<div class="prr"><div class="who" style="cursor:default"><div class="wt"><b>${l}</b>${sub?`<small>${sub}</small>`:''}</div></div><div class="acts">${r}</div></div>`;
   const fu=v.found,fr=fu?frOf(fu):null;
+  const head=(t,n)=>`<h3>${t}${n?`<span class="cnt">${n}</span>`:''}</h3>`;
   return `<div class="top"><button class="ghost" onclick="go({s:'home',err:'',msg:'',found:null})">←</button><h2>Amigos</h2></div>
 ${v.err?`<p class="warn" style="margin-bottom:10px">${esc(v.err)}</p>`:''}${v.msg?`<p class="note" style="color:var(--acc)">${esc(v.msg)}</p>`:''}
 <div class="add"><input class="in" id="sq" placeholder="Buscar por nick (ej. virg0)" autocapitalize="off" autocomplete="off" onkeydown="if(event.key==='Enter')searchNick()"><button class="pri" onclick="searchNick()">Buscar</button></div>
-${fu?`<div class="card">${row('@'+esc(memberNick(fu)),!fr?`<button class="pri" onclick="sendReq('${fu}')">Enviar solicitud</button>`:fr.status==='accepted'?'<span class="tag ok">Ya son amigos</span>':fr.to===me?`<button class="pri" onclick="frAct('ok','${fr.id}')">Aceptar solicitud</button>`:'<span class="tag">Solicitud enviada</span>')}</div>`:''}
-${INV.length?`<div class="card"><h3>Invitaciones a grupos</h3>${INV.map(i=>row(esc(i.gname)+' <small style="color:var(--mut);font-weight:400">de @'+esc(i.fromNick)+'</small>',`<button class="pri" onclick="invAct('ok','${i.id}')">Unirme</button><button class="ghost danger" onclick="invAct('no','${i.id}')">Rechazar</button>`)).join('')}</div>`:''}
-${inc.length?`<div class="card"><h3>Solicitudes de amistad</h3>${inc.map(f=>row(nk(o(f)),`<button class="pri" onclick="frAct('ok','${f.id}')">Aceptar</button><button class="ghost danger" onclick="frAct('no','${f.id}')">Rechazar</button>`)).join('')}</div>`:''}
-<div class="card"><h3>Mis amigos</h3>${ok.length?ok.map(f=>{const u=o(f);return row(nk(u),(S.members.includes(u)?`<span class="tag">En ${esc(S.name)}</span>`:`<button onclick="invUser('${u}')">Invitar a ${esc(S.name)}</button>`)+`<button class="ghost danger" onclick="frAct('no','${f.id}')">Quitar</button>`)}).join(''):'<div class="empty" style="padding:10px">Todavía no tenés amigos. Buscá a alguien por su nick.</div>'}</div>
-${out.length?`<div class="card"><h3>Solicitudes enviadas</h3>${out.map(f=>row(nk(o(f)),`<button class="ghost" onclick="frAct('no','${f.id}')">Cancelar</button>`)).join('')}</div>`:''}`}
+${fu?`<div class="card"><p class="note" style="margin:0 0 4px">Resultado</p>${prr(fu,'',!fr?`<button class="pri sm" onclick="sendReq('${fu}')">Enviar solicitud</button>`:fr.status==='accepted'?'<span class="tag ok">Ya son amigos</span>':fr.to===me?`<button class="pri sm" onclick="frAct('ok','${fr.id}')">Aceptar</button>`:'<span class="tag">Enviada</span>')}</div>`:''}
+${INV.length?`<div class="card">${head('Invitaciones a grupos',INV.length)}${INV.map(i=>row(esc(i.gname),'de @'+esc(i.fromNick),`<button class="pri sm" onclick="invAct('ok','${i.id}')">Unirme</button><button class="ghost danger sm" onclick="invAct('no','${i.id}')">Rechazar</button>`)).join('')}</div>`:''}
+${inc.length?`<div class="card">${head('Solicitudes de amistad',inc.length)}${inc.map(f=>prr(o(f),'Nueva solicitud',`<button class="pri sm" onclick="frAct('ok','${f.id}')">Aceptar</button><button class="ghost danger sm" onclick="frAct('no','${f.id}')">Rechazar</button>`)).join('')}</div>`:''}
+<div class="card">${head('Mis amigos',ok.length)}${ok.length?ok.map(f=>{const u=o(f),inG=S.members.includes(u);return prr(u,inG?`<span class="dot on"></span>En ${esc(S.name)}`:`<span class="dot"></span>No está en ${esc(S.name)}`,(inG?'':`<button class="sm" onclick="invUser('${u}')">Invitar</button>`)+`<button class="ghost danger sm" onclick="frAct('no','${f.id}')">Quitar</button>`,`openPPu('${u}')`)}).join(''):'<div class="empty" style="padding:14px 6px">Todavía no tenés amigos.<br><small>Buscá a alguien por su nick arriba.</small></div>'}</div>
+${out.length?`<div class="card">${head('Solicitudes enviadas',out.length)}${out.map(f=>prr(o(f),'Esperando respuesta',`<button class="ghost sm" onclick="frAct('no','${f.id}')">Cancelar</button>`)).join('')}</div>`:''}`}
 const memberNick=u=>(PROF[u]&&PROF[u].nick)||'usuario';
 async function loadProfiles(){loadLooks().then(softRender).catch(()=>{});
   const ids=[...new Set([...R.groups.flatMap(g=>g.members||[]),...FR.flatMap(f=>f.users)])].filter(id=>!PROF[id]);
@@ -934,7 +963,7 @@ function worstG(G,g){const sp=sortedPlayers(G,g);const i=worstIx(sp.map(p=>stat(
 const rk=(ix,ok,bad)=>bad?'<span class="crown">🔻</span>':ix===0&&ok?'<span class="crown">👑</span>':'<span class="rk">'+(ix+1)+'</span>';
 const prow=(p,ix,s,wid)=>{const lead=ix===0&&score(s)>0,bad=p===wid;
   const c=(k,l,cl)=>`<div class="sc4 ${cl}"><small>${l}</small><span class="ctl"><button onclick="bump('${p}','${k}',-1)" aria-label="Menos ${l}">−</button><span>${s[k]}</span><button onclick="bump('${p}','${k}',1)" aria-label="Más ${l}">+</button></span></div>`;
-  return `<div class="prow${lead?' lead':bad?' drop':''}"><div class="ph">${rk(ix,score(s)>0,bad)}${avHTML(p,38)}<div class="pn"><b>${nm(p)}</b><small>${lvChip(p)}<span>${balTxt(s)}</span></small></div><button class="ghost x" onclick="rmFromTable('${p}')" aria-label="Quitar">✕</button></div><div class="ctls">${c('c','Campeonatos','c')}${c('cp','Copas','cp')}${c('d','Descensos','d')}${c('t','Torneos jugados','t')}</div></div>`};
+  return `<div class="prow${lead?' lead':bad?' drop':''}"><div class="ph">${rk(ix,score(s)>0,bad)}${avHTML(p,38)}<div class="pn"><b data-pp="${p}">${nm(p)}</b><small>${lvChip(p)}<span>${balTxt(s)}</span></small></div><span class="pxs"><button class="ghost x${v.pe===p?' on':''}" onclick="go({pe:v.pe==='${p}'?null:'${p}'})" aria-label="${v.pe===p?'Listo':'Editar números'}" title="${v.pe===p?'Listo':'Editar números'}">${v.pe===p?'✓':'✎'}</button><button class="ghost x" onclick="rmFromTable('${p}')" aria-label="Quitar">✕</button></span></div>${v.pe===p?`<div class="ctls">${c('c','Campeonatos','c')}${c('cp','Copas','cp')}${c('d','Descensos','d')}${c('t','Torneos jugados','t')}</div>`:`<div class="kp4"><div class="c"><b>${s.c}</b><span>Campeonatos</span></div><div class="p"><b>${s.cp}</b><span>Copas</span></div><div class="d"><b>${s.d}</b><span>Descensos</span></div><div><b>${s.t}</b><span>Torneos</span></div></div>`}</div>`};
 const winPose=id=>FEST[chOf(id)[12]]||'cheer';
 function leadCard(r){const id=r.id;
   if(!CHSHOW)return throne(r.n,'Agarrá un libro pibe',r.c+' campeonatos'+copTxt(r.cp)+' · '+dTxt(r.d)+'<br>Vení, bajame si podés');
@@ -973,18 +1002,20 @@ function copyInv(c){const f=()=>{v.msg='Código: '+c+' (copialo y pasalo a tus a
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(invText(c)).then(()=>{v.msg='Invitación copiada. Pegala en WhatsApp.';render()}).catch(f);else f()}
 function waInv(c){window.open('https://wa.me/?text='+encodeURIComponent(invText(c)),'_blank')}
 function groups(){return `<div class="top"><button class="ghost" onclick="go({s:'home',ren:null,dg:null,err:'',msg:''})">←</button><h2>Grupos</h2></div>
-<p class="note">Cada grupo tiene sus propios amigos, torneos y tablas. Todos los miembros lo ven, pero solo el creador y los administradores pueden cargar datos.</p>
+<p class="note">Cada grupo tiene sus propios jugadores, torneos y tablas. Solo el creador y los administradores cargan datos.</p>
 ${v.err?`<p class="warn" style="margin-bottom:10px">${esc(v.err)}</p>`:''}${v.msg?`<p class="note" style="color:var(--acc)">${esc(v.msg)}</p>`:''}
 <div class="add"><input class="in" id="gn" placeholder="Nombre del nuevo grupo" onkeydown="if(event.key==='Enter')addGroup()"><button class="pri" onclick="addGroup()">Crear grupo</button></div>
 <div class="add"><input class="in" id="jc" placeholder="Código de invitación" maxlength="8" style="text-transform:uppercase" onkeydown="if(event.key==='Enter')doJoin()"><button onclick="doJoin()">Unirme</button></div>
 ${R.groups.map(g=>{const cur=g.id===R.cur,own=g.owner===USER.uid;const nt=Object.values(g.games).reduce((a,x)=>a+(x.tours?x.tours.length:0),0);
  if(v.ren===g.id)return `<div class="card"><div class="add" style="margin:0"><input class="in" id="rn" value="${esc(g.name)}" onkeydown="if(event.key==='Enter')renGroup('${g.id}')"><button class="pri" onclick="renGroup('${g.id}')">Guardar</button></div></div>`;
  if(v.dg===g.id)return `<div class="card"><b>${own?'¿Eliminar':'¿Salir de'} "${esc(g.name)}"?</b><p class="note">${own?'Se borra para todos los miembros: amigos, torneos y tablas. No se puede deshacer.':'Dejás de ver este grupo. Podés volver a entrar con el código.'}</p><div class="row2"><button class="danger" onclick="delGroup('${g.id}')">${own?'Eliminar grupo':'Salir del grupo'}</button><button onclick="go({dg:null})">Cancelar</button></div></div>`;
- return `<div class="card" style="${cur?'border-color:var(--acc)':''}"><div class="t-item" style="margin:0;padding:0"><span><b>${esc(g.name)}</b><br><small style="color:var(--mut)">${g.members.length} miembros · ${g.friends.length} jugadores · ${nt} torneos</small></span>${cur?'<span class="tag ok">Actual</span>':`<button class="pri" onclick="pickGroup('${g.id}')">Abrir</button>`}</div>
-<p class="note" style="margin:8px 0 0">Miembros: ${g.members.map(u=>(u===g.owner?'👑 ':(g.admins||[]).includes(u)?'🛡️ ':'')+esc('@'+memberNick(u))).join(', ')}</p>
-<p class="note" style="margin:2px 0 0">${own?'Sos el creador del grupo.':isAdminOf(g)?'Sos administrador.':'Sos miembro: podés ver, pero no cargar datos.'}</p>
-<p class="note" style="margin:4px 0 0">Código de invitación: <b style="color:var(--tx);letter-spacing:.12em">${esc(g.code)}</b></p>
-<div class="row2" style="margin-top:10px;flex-wrap:wrap"><button onclick="copyInv('${g.code}')">Copiar invitación</button><button onclick="waInv('${g.code}')">WhatsApp</button>${own?`<button class="ghost" onclick="go({adm:v.adm==='${g.id}'?null:'${g.id}'})">🛡️ Administradores</button>`:''}${isAdminOf(g)?`<button class="ghost" onclick="go({ren:'${g.id}'})">Renombrar</button>`:''}<button class="ghost danger" onclick="go({dg:'${g.id}'})">${own?'Eliminar':'Salir'}</button></div>${own&&v.adm===g.id?`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><p class="note" style="margin:0 0 6px">Los administradores pueden cargar resultados, crear y borrar torneos y editar jugadores. Los demás miembros solo pueden ver.</p>${g.members.filter(u=>u!==g.owner).map(u=>{const ad=(g.admins||[]).includes(u);return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0"><b>@${esc(memberNick(u))}</b><button class="${ad?'ghost':'pri'}" onclick="toggleAdmin('${g.id}','${u}')">${ad?'Quitar admin':'Hacer admin'}</button></div>`}).join('')||'<p class="note">Todavía no hay otros miembros.</p>'}</div>`:''}</div>`}).join('')}`}
+ const mem=g.members.map(u=>{const t=(u===g.owner?'👑 ':(g.admins||[]).includes(u)?'🛡️ ':'')+esc('@'+memberNick(u));return `<span class="mchip${cur?' ppl':''}"${cur?` onclick="openPPu('${u}')"`:''}>${t}</span>`}).join('');
+ return `<div class="card gcd" style="${cur?'border-color:var(--acc)':''}"><div class="t-item" style="margin:0;padding:0"><span><b style="font-size:18px">${esc(g.name)}</b><br><small style="color:var(--mut)">${g.members.length} miembros · ${g.friends.length} jugadores · ${nt} torneos</small></span>${cur?'<span class="tag ok">Actual</span>':`<button class="pri" onclick="pickGroup('${g.id}')">Abrir</button>`}</div>
+<div class="mchips">${mem}</div>
+<p class="note" style="margin:8px 0 0">${own?'Sos el creador del grupo.':isAdminOf(g)?'Sos administrador.':'Sos miembro: podés ver, pero no cargar datos.'}</p>
+<div class="invb"><span>Código <b>${esc(g.code)}</b></span><span class="acts"><button class="sm" onclick="copyInv('${g.code}')">Copiar</button><button class="sm" onclick="waInv('${g.code}')">WhatsApp</button></span></div>
+${own||isAdminOf(g)?`<button class="ghost sm morb" onclick="go({gm:v.gm==='${g.id}'?null:'${g.id}'})">${v.gm===g.id?'Menos ▴':'Más opciones ▾'}</button>`:`<button class="ghost danger sm morb" onclick="go({dg:'${g.id}'})">Salir del grupo</button>`}
+${v.gm===g.id?`<div class="row2" style="margin-top:8px;flex-wrap:wrap">${own?`<button class="ghost" onclick="go({adm:v.adm==='${g.id}'?null:'${g.id}'})">🛡️ Administradores</button>`:''}${isAdminOf(g)?`<button class="ghost" onclick="go({ren:'${g.id}'})">Renombrar</button>`:''}<button class="ghost danger" onclick="go({dg:'${g.id}'})">${own?'Eliminar':'Salir'}</button></div>`:''}${own&&v.adm===g.id?`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><p class="note" style="margin:0 0 6px">Los administradores pueden cargar resultados, crear y borrar torneos y editar jugadores. Los demás miembros solo pueden ver.</p>${g.members.filter(u=>u!==g.owner).map(u=>{const ad=(g.admins||[]).includes(u);return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0"><b>@${esc(memberNick(u))}</b><button class="${ad?'ghost':'pri'}" onclick="toggleAdmin('${g.id}','${u}')">${ad?'Quitar admin':'Hacer admin'}</button></div>`}).join('')||'<p class="note">Todavía no hay otros miembros.</p>'}</div>`:''}</div>`}).join('')}`}
 const cnt=(n,a,b)=>n+' '+(n===1?a:b);
 function supLeader(){const rows=S.friends.map(f=>{let c=0,d=0,t=0,cp=0;for(const g in S.games){const x=S.games[g].stats[f.id];if(x){c+=x.c||0;d+=x.d||0;t+=x.t||0;cp+=x.cp||0}}return{id:f.id,c,d,t,cp}}).sort((a,b)=>score(b)-score(a)||b.c-a.c||a.d-b.d||b.t-a.t);return rows[0]&&score(rows[0])>0?rows[0]:null}
 function menuPanel(){const nb=badge();
@@ -1112,8 +1143,13 @@ const byKind=a=>a.slice().sort((x,y)=>KORD[x.t.k]-KORD[y.t.k]||x.t.id-y.t.id);
 const fmtV=(T,x)=>T.dec?String(x.toFixed(2)).replace('.',',')+' '+T.u[1]:x+' '+(x===1?T.u[0]:T.u[1]);
 const rawName=id=>{const f=S.friends.find(x=>x.id===id);return f?((f.uid&&PROF[f.uid]&&PROF[f.uid].nick)||f.name):'?'};
 function titleLine(tc,id){const l=byKind(tc.by[id]||[]);return l.length?`<small style="display:block;margin:3px 0 0;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.map(a=>`<span style="color:${KC[a.t.k].t}">${KC[a.t.k].e} ${esc(a.name)}</span>`).join(' · ')}</small>`:''}
+let PPFROM=null;
+function openPP(id){if(!id)return;if(v.s!=='pp')PPFROM={...v};go({s:'pp',pp:id,menu:false})}
+function ppBack(){const f=PPFROM;PPFROM=null;go(f||{s:'friends'})}
+function openPPu(u){const f=S.friends.find(x=>x.uid===u);if(f)openPP(f.id);else toast('@'+memberNick(u)+' todavía no está anotado como jugador en este grupo.')}
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-pp]');if(!el)return;const par=el.parentElement;if(par&&par.closest('button,a,label,select,input,textarea,[onclick],#imged,.mnu,#cp-root'))return;openPP(el.dataset.pp)});
 function playerProfile(){const tc=calcTitles();const p=tc.P[v.pp];
-  if(!p)return `<div class="top"><button class="ghost" onclick="go({s:'friends'})">←</button><h2>Jugador</h2></div><div class="empty">No se encontró al jugador.</div>`;
+  if(!p)return `<div class="top"><button class="ghost" onclick="ppBack()">←</button><h2>Jugador</h2></div><div class="empty">No se encontró al jugador.</div>`;
   const f=S.friends.find(x=>x.id===v.pp),ts=tc.by[p.id]||[];
   const box=(l,n)=>`<div class="card" style="text-align:center;margin:0;padding:10px 4px"><div class="disp" style="font-size:30px;line-height:1">${n}</div><div class="note" style="margin:3px 0 0;font-size:12px">${l}</div></div>`;
   const row=(l,x)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line)"><span class="note" style="margin:0">${l}</span><b style="text-align:right">${x}</b></div>`;
@@ -1124,7 +1160,7 @@ function playerProfile(){const tc=calcTitles();const p=tc.P[v.pp];
   if(C.pj)g+=sec('🏰 Clash Royale',row('Partidos',C.pj)+row('Ganados · perdidos',C.w+' · '+C.l)+row('Coronas',C.gf)+(C.triple?row('Triples (3-0)',C.triple):''));
   const rv=Object.entries(p.vs);const cli=rv.filter(x=>x[1].w>0).sort((a,b)=>b[1].w-a[1].w)[0],bes=rv.filter(x=>x[1].l>0).sort((a,b)=>b[1].l-a[1].l)[0];
   const riv=(cli||bes)?sec('Rivalidades',(cli?row('Su cliente',esc(rawName(cli[0]))+' · le ganó '+cli[1].w+(cli[1].w===1?' vez':' veces')):'')+(bes?row('Su bestia negra',esc(rawName(bes[0]))+' · perdió '+bes[1].l+(bes[1].l===1?' vez':' veces')):'')):'';
-  return `<div class="top"><button class="ghost" onclick="go({s:'friends'})">←</button><h2>Jugador</h2></div>
+  return `<div class="top"><button class="ghost" onclick="ppBack()">←</button><h2>Jugador</h2></div>
 ${(()=>{const u=f&&f.uid,L=lookOf(u);needBanner(u);const ban=u?BAN[u]:'',ac=L.color?'--ac:'+L.color:'';
   return `<div class="pbn" style="${ac}">${ban?`<img src="${ban}" alt="">`:''}</div><div class="pid" style="${ac}">${avHTML(p.id,78)}<div class="nmb"><div class="disp" style="font-size:34px;line-height:1">${nm(p.id)}</div><div class="note" style="margin:4px 0 0">${u?'@'+esc(memberNick(u)):'Invitado'}</div>${L.bio?`<p class="bio">${esc(L.bio)}</p>`:''}</div></div>`})()}
 <div style="margin-bottom:12px">${ts.length?byKind(ts).map(a=>`<span class="tchip ${a.t.k}">${KC[a.t.k].e} ${esc(a.name)}</span>`).join(''):'<span class="note">Todavía no tiene títulos.</span>'}</div>
@@ -1214,7 +1250,7 @@ function friends(){
 <div class="row2" style="margin-bottom:12px"><button onclick="go({s:'vitrina',vb:'friends',vp:null,vsc:false,vt:null})">🏆 Vitrina</button><button onclick="go({s:'salon',sb:'friends'})">🏅 Salón de títulos</button></div>
 ${free.length?`<div class="card"><h3>Miembros del grupo</h3><p class="note">Tienen cuenta en PlayStats. Sumalos como jugadores.</p>${free.map(u=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0"><b>@${esc(memberNick(u))}${u===USER.uid?' (vos)':''}</b><button class="pri" onclick="addMember('${u}')">Agregar como jugador</button></div>`).join('')}</div>`:''}
 <div class="add"><input class="in" id="fn" placeholder="Nombre de un invitado (sin cuenta)" onkeydown="if(event.key==='Enter')addFriend()"><button class="pri" onclick="addFriend()">Agregar invitado</button></div>
-${S.friends.length?`<div class="card">${S.friends.map(f=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;flex-wrap:wrap"><span style="cursor:pointer;flex:1;min-width:140px" onclick="go({s:'pp',pp:'${f.id}'})">${avHTML(f.id,30)} <b>${nm(f.id)}</b> <span class="tag ${f.uid?'ok':''}">${f.uid?'@'+esc(memberNick(f.uid)):'Invitado'}</span> <span style="color:var(--mut)">›</span>${titleLine(tc,f.id)}</span><span style="display:flex;gap:6px;align-items:center">${!f.uid&&free.length?`<select class="in" style="width:auto;min-height:36px;padding:4px 8px" onchange="linkFriend('${f.id}',this.value)"><option value="">Vincular a…</option>${free.map(u=>`<option value="${u}">@${esc(memberNick(u))}</option>`).join('')}</select>`:''}<button class="ghost danger" onclick="delFriend('${f.id}')">Quitar</button></span><div style="flex-basis:100%">${canEdit()?`<input class="in" style="min-height:38px;padding:6px 10px" placeholder="🏰 Tag de Clash Royale (opcional) #ABC123" value="${f.cr?'#'+f.cr:''}" onchange="setCrTag('${f.id}',this.value)">`:(f.cr?`<small style="color:var(--mut)">🏰 #${f.cr}</small>`:'')}</div></div>`).join('')}</div>`:'<div class="empty">Todavía no hay jugadores. Sumá miembros del grupo o invitados.</div>'}`}
+${S.friends.length?`<div class="card"><h3>Jugadores<span class="cnt">${S.friends.length}</span></h3>${S.friends.map(f=>{const op=v.crt===f.id&&canEdit();return `<div class="prr"><div class="who" onclick="openPP('${f.id}')">${avHTML(f.id,42)}<div class="wt"><b>${nm(f.id)}</b><small>${f.uid?'@'+esc(memberNick(f.uid)):'Invitado'}${f.cr?' · 🏰 #'+esc(f.cr):''}</small>${titleLine(tc,f.id)}</div></div><div class="acts">${canEdit()?`<button class="ghost sm${op?' on':''}" onclick="go({crt:v.crt==='${f.id}'?null:'${f.id}'})" aria-label="Tag de Clash Royale" title="Tag de Clash Royale">🏰</button>`:''}<button class="ghost danger sm" onclick="delFriend('${f.id}')">Quitar</button></div>${!f.uid&&free.length&&canEdit()?`<div class="sub"><select class="in" style="min-height:38px;padding:4px 10px" onchange="linkFriend('${f.id}',this.value)"><option value="">Vincular a una cuenta…</option>${free.map(u=>`<option value="${u}">@${esc(memberNick(u))}</option>`).join('')}</select></div>`:''}${op?`<div class="sub"><input class="in" style="min-height:40px;padding:6px 10px" placeholder="Tag de Clash Royale (opcional) #ABC123" value="${f.cr?'#'+f.cr:''}" onchange="setCrTag('${f.id}',this.value)"></div>`:''}</div>`}).join('')}</div>`:'<div class="empty">Todavía no hay jugadores. Sumá miembros del grupo o invitados.</div>'}`}
 
 function h2hOpts(){const out=[],seen=new Set();
   if(v.hs==='all'){R.groups.forEach(g=>g.friends.forEach(f=>{if(f.uid&&!seen.has(f.uid)){seen.add(f.uid);out.push({k:'u:'+f.uid,l:esc('@'+memberNick(f.uid))})}}))}
@@ -1277,7 +1313,7 @@ function supreme(){
   const rows=S.friends.map(f=>{let c=0,d=0,t=0,cp=0;for(const g in S.games){const s=S.games[g].stats[f.id];if(s){c+=s.c;d+=s.d;t+=s.t;cp+=s.cp||0}}return{id:f.id,n:nm(f.id),c,d,t,cp}}).sort((a,b)=>score(b)-score(a)||b.c-a.c||a.d-b.d||b.t-a.t);
   return `<div class="top"><button class="ghost" onclick="go({s:'home'})">←</button><h2>Tabla suprema</h2></div>
 ${rows.length&&score(rows[0])>0?leadCard(rows[0]):''}${worstIx(rows)>=0?shame(rows[worstIx(rows)].n,'Mucho descenso, poca copa…',dTxt(rows[worstIx(rows)].d)+' · '+rows[worstIx(rows)].c+(rows[worstIx(rows)].c===1?' campeonato':' campeonatos')):''}<p class="note">Suma de todos los juegos en ${esc(S.name)}. Orden: cada campeonato suma 3, cada copa suma 2 y cada descenso resta 2. Si hay empate, gana quien tiene más campeonatos. El promedio (prom.) es el balance por torneo jugado y no cambia el orden.</p>
-${rows.length?rows.map((r,ix)=>{const bad=ix===worstIx(rows),lead=ix===0&&score(r)>0;return `<div class="prow${lead?' lead':bad?' drop':''}"><div class="ph">${rk(ix,score(r)>0,bad)}${avHTML(r.id,38)}<div class="pn"><b>${r.n}</b><small>${lvChip(r.id)}<span>${balTxt(r)}</span></small></div><span class="spt">${score(r)}<small>PTS</small></span></div><div class="kp4"><div class="c"><b>${r.c}</b><span>Campeonatos</span></div><div class="p"><b>${r.cp}</b><span>Copas</span></div><div class="d"><b>${r.d}</b><span>Descensos</span></div><div><b>${r.t}</b><span>Torneos</span></div></div></div>`}).join(''):'<div class="card empty">Sin jugadores todavía.</div>'}`}
+${rows.length?rows.map((r,ix)=>{const bad=ix===worstIx(rows),lead=ix===0&&score(r)>0;return `<div class="prow${lead?' lead':bad?' drop':''}"><div class="ph">${rk(ix,score(r)>0,bad)}${avHTML(r.id,38)}<div class="pn"><b data-pp="${r.id}">${r.n}</b><small>${lvChip(r.id)}<span>${balTxt(r)}</span></small></div><span class="spt">${score(r)}<small>PTS</small></span></div><div class="kp4"><div class="c"><b>${r.c}</b><span>Campeonatos</span></div><div class="p"><b>${r.cp}</b><span>Copas</span></div><div class="d"><b>${r.d}</b><span>Descensos</span></div><div><b>${r.t}</b><span>Torneos</span></div></div></div>`}).join(''):'<div class="card empty">Sin jugadores todavía.</div>'}`}
 
 function game(){
   const G=S.games[v.g],M=gd(v.g);const wid=worstG(G,v.g);
@@ -1289,7 +1325,7 @@ ${S.friends.length?'':'<p class="note">Primero cargá amigos desde el inicio.</p
 ${G.players.length?sortedPlayers(G,v.g).map((p,ix)=>prow(p,ix,stat(v.g,p),wid)).join(''):'<div class="card empty">Tabla vacía. Sumá jugadores con la lista de arriba.</div>'}
 ${gameSet()}${wid?shame(nm(wid),'Mucho descenso, poca copa…',dTxt(stat(v.g,wid).d)+' · '+stat(v.g,wid).c+(stat(v.g,wid).c===1?' campeonato':' campeonatos')):''}<p class="note">Orden: cada campeonato suma 3, cada copa suma 2 y cada descenso resta 2 (balance). Si hay empate, gana quien tiene más campeonatos. El promedio (prom.) es el balance por torneo jugado y no cambia el orden. Se actualiza sola al cerrar un torneo y podés corregirla con − y +.</p>`;
   }else if(v.tab==='tours'){
-    body=G.tours.length?G.tours.slice().reverse().map(t=>`<button class="card t-item" onclick="go({s:'tour',t:'${t.id}'})"><span><b>${esc(t.name)}</b><br><small style="color:var(--mut)">${t.players.length} jugadores · ${t.mode==='copa'?'Copa':t.matches.filter(m=>isDone(m,v.g)).length+'/'+t.matches.length+' partidos'}</small></span><span class="tag ${t.done?'ok':''}">${t.done?'🏆 '+nm(t.champ):(()=>{const s=standings(t,v.g)[0];return s&&s.pts?'Líder: '+nm(s.p)+' · '+s.pts+' pts':'En juego'})()}</span></button>`).join(''):'<div class="empty">Sin torneos. Creá uno en la pestaña Nuevo.</div>';
+    body=G.tours.length?G.tours.slice().reverse().map(t=>`<button class="card t-item" onclick="go({s:'tour',t:'${t.id}'})"><span><b>${esc(t.name)}</b><br><small style="color:var(--mut)">${t.players.length} jugadores · ${t.mode==='copa'?'Copa':t.matches.filter(m=>isDone(m,v.g)).length+'/'+t.matches.length+' partidos'}</small>${t.done?'':(()=>{const s=standings(t,v.g)[0];return s&&s.pts?`<br><small class="lid">👑 Líder: <b>${nm(s.p)}</b> · ${s.pts} pts</small>`:''})()}</span>${t.done?`<span class="tag ok">🏆 ${nm(t.champ)}</span>`:'<span class="tag">En juego</span>'}</button>`).join(''):'<div class="empty">Sin torneos. Creá uno en la pestaña Nuevo.</div>';
   }else{
     const d=v.draft;
     body=`<div class="card"><h3>Nuevo torneo de ${M.n}</h3>
@@ -1382,7 +1418,7 @@ function tour(){
   return `<div class="top"><button class="ghost" onclick="go({s:'game',tab:'tours'})">←</button><h2>${esc(t.name)}</h2></div>
 ${t.done?throne(nm(t.champ),'Campeón del torneo','Descenso: '+nm(st[st.length-1].p)):''}
 ${st[0]&&st[0].pts&&!t.done?throne(nm(st[0].p),'Líder del torneo',st[0].pts+' pts'):''}<div class="card wrap"><table class="st">${v.g==='brawl'?'<tr><th>Jugador</th><th>PJ</th><th>1°</th><th>KOs</th><th>Pts</th></tr>':v.g==='cr'?'<tr><th>Jugador</th><th>PJ</th><th>G</th><th>P</th><th>Coronas</th><th>Pts</th></tr>':'<tr><th>Jugador</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>Pts</th></tr>'}
-${st.map((r,ix)=>v.g==='brawl'?`<tr class="${ix===0&&r.pts?'top1':ix===lw?'last':''}"><td>${rk(ix,r.pts>0,ix===lw)}${avHTML(r.p,24)}${nm(r.p)}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.ko}</td><td><b>${r.pts}</b></td></tr>`:v.g==='cr'?`<tr class="${ix===0&&r.pts?'top1':ix===lw?'last':''}"><td>${rk(ix,r.pts>0,ix===lw)}${avHTML(r.p,24)}${nm(r.p)}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.l}</td><td>${r.gf}</td><td><b>${r.pts}</b></td></tr>`:`<tr class="${ix===0&&r.pts?'top1':ix===lw?'last':''}"><td>${rk(ix,r.pts>0,ix===lw)}${avHTML(r.p,24)}${nm(r.p)}</td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.l}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table></div>
+${st.map((r,ix)=>v.g==='brawl'?`<tr class="${ix===0&&r.pts?'top1':ix===lw?'last':''}"><td>${rk(ix,r.pts>0,ix===lw)}${avHTML(r.p,24)}<span data-pp="${r.p}">${nm(r.p)}</span></td><td>${r.pj}</td><td>${r.g}</td><td>${r.ko}</td><td><b>${r.pts}</b></td></tr>`:v.g==='cr'?`<tr class="${ix===0&&r.pts?'top1':ix===lw?'last':''}"><td>${rk(ix,r.pts>0,ix===lw)}${avHTML(r.p,24)}<span data-pp="${r.p}">${nm(r.p)}</span></td><td>${r.pj}</td><td>${r.g}</td><td>${r.l}</td><td>${r.gf}</td><td><b>${r.pts}</b></td></tr>`:`<tr class="${ix===0&&r.pts?'top1':ix===lw?'last':''}"><td>${rk(ix,r.pts>0,ix===lw)}${avHTML(r.p,24)}<span data-pp="${r.p}">${nm(r.p)}</span></td><td>${r.pj}</td><td>${r.g}</td><td>${r.e}</td><td>${r.l}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table></div>
 ${lw>=0?shame(nm(st[lw].p),'Ponete las pilas pibe','Vas último con '+st[lw].pts+' pts · el descenso te espera'):''}<div class="card"><h3>Fixture</h3><p class="note">${v.g==='brawl'?'Cada partido es de 2 jugadores y 2 bots. Elegí el puesto final (1° a 4°) de cada uno y sus KOs. Puntos: 1° = 4, 2° = 3, 3° = 2, 4° = 1.':v.g==='cr'?'Cargá las coronas de cada jugador (de 0 a 3). En Clash Royale no hay empates: gana quien tiene más coronas. Victoria 3 pts.':'Cargá el resultado de cada partido. Victoria 3 pts, empate 1.'}</p>${crBox(t)}${fx}</div>
 ${t.done?'':`<button class="pri" style="width:100%;margin-bottom:10px;${all?'':'opacity:.5'}" ${all?'':'disabled'} onclick="finishT()">Cerrar torneo y sumar a la tabla</button><p class="note">${all?'El primero suma un campeonato, el último un descenso y todos un torneo jugado.':'Completá todos los partidos para cerrar el torneo.'}</p>`}
 ${v.cd?`<div class="card"><b>¿Eliminar "${esc(t.name)}"?</b><p class="note">${t.done?'Este torneo ya sumó campeonato, descenso y torneo jugado a la tabla del juego.':'Todavía no sumó nada a las tablas.'}</p><div class="row2">${t.done?`<button class="danger" onclick="delT2(false)">Solo el torneo</button><button class="danger" onclick="delT2(true)">Torneo y sus datos</button>`:`<button class="danger" onclick="delT2(false)">Eliminar</button>`}</div><button class="ghost" style="margin-top:8px" onclick="go({cd:false})">Cancelar</button></div>`:`<button class="ghost danger" onclick="go({cd:true})">Eliminar torneo</button>`}`;
@@ -1557,7 +1593,7 @@ function meAv(sz){const L=lookOf(USER&&USER.uid);
   return L.av?`<span class="avx${fr?' fr-'+fr:''}" style="width:${sz}px;height:${sz}px${L.color?';--ac:'+L.color:''}"><img src="${L.av}" alt=""></span>`:`<div class="av${fr?' fr-'+fr:''}" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.55)}px;flex:none${L.color?';background:'+L.color:''}">${esc(ME?ME.nick.charAt(0).toUpperCase():'?')}</div>`}
 function avHTML(id,sz){const L=lookOf(fUid(id)),ch=esc(rawName(id)).slice(0,1).toUpperCase();
   const fr=cosOf(id,'fr');
-  return `<span class="avx${fr?' fr-'+fr:''}" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.46)}px${L.color?';--ac:'+L.color:''}">${L.av?`<img src="${L.av}" alt="">`:ch}</span>`}
+  return `<span class="avx${fr?' fr-'+fr:''}" data-pp="${id}" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.46)}px${L.color?';--ac:'+L.color:''}">${L.av?`<img src="${L.av}" alt="">`:ch}</span>`}
 const lookErr=e=>toast('No se pudo guardar'+(e&&e.code==='permission-denied'?' (faltan las reglas nuevas de Firebase).':'.'));
 async function setLookF(d){try{await FB.setLook(USER.uid,{...d,t:Date.now()});LOOK[USER.uid]={...lookOf(USER.uid),...d};render()}catch(e){lookErr(e)}}
 const setColor=c=>setLookF({color:c});
@@ -1595,20 +1631,25 @@ ${gif?'<p class="note" style="text-align:center">GIF animado: se guarda tal cual
 function setEmo(e){const b=String(lookOf(USER.uid).bio||'').replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'');setBio(e+' '+b)}
 function heroCard(){const u=USER.uid,L=lookOf(u),me=myF();needBanner(u);const ban=BAN[u],fr=me?cosOf(me.id,'fr'):'',fx=me?cosOf(me.id,'fx'):'',i=me?lvInfo(me.id):null,t=i&&i.t;
   const ini=esc(ME.nick.slice(0,1).toUpperCase());
-  return `<div class="card pfh brk" style="${L.color?'--ac:'+L.color:''}"><div class="pb">${ban?`<img src="${ban}" alt="">`:''}</div>
-<div class="pid"><span class="avx${fr?' fr-'+fr:''}" style="width:92px;height:100px;font-size:40px${L.color?';--ac:'+L.color:''}">${L.av?`<img src="${L.av}" alt="">`:ini}</span><div class="nmb"><h2>${fx?`<span class="fx fx-${fx}">@${esc(ME.nick)}</span>`:'@'+esc(ME.nick)}</h2>${i?`<div class="rk">${lvChip(me.id)}<small>${esc(S.name)}</small></div>`:''}</div></div>
+  return `<div class="card pfh brk" style="${L.color?'--ac:'+L.color:''}"><div class="pb">${ban?`<img src="${ban}" alt="">`:''}<button class="edb" onclick="imgMenu('bn')" aria-label="Cambiar portada">🖼️ <span>Portada</span></button></div>
+<div class="pid"><span class="avx${fr?' fr-'+fr:''}" onclick="imgMenu('av')" style="cursor:pointer;width:92px;height:100px;font-size:40px${L.color?';--ac:'+L.color:''}">${L.av?`<img src="${L.av}" alt="">`:ini}</span><button class="edb ab" onclick="imgMenu('av')" aria-label="Cambiar foto">📷</button><div class="nmb"><h2>${fx?`<span class="fx fx-${fx}">@${esc(ME.nick)}</span>`:'@'+esc(ME.nick)}</h2>${i?`<div class="rk">${lvChip(me.id)}<small>${esc(S.name)}</small></div>`:''}</div></div>
 <div class="stt2"><small>Estado</small>${L.bio?esc(L.bio):'Sin estado. Contale a tus amigos qué onda.'}</div>
 <div class="body">${i?`<div><div class="xpl"><span>Nivel ${i.l}</span><span>${i.b===undefined?'Nivel máximo':t.p+' / '+i.b+' pts'}</span></div><div class="xp"><i style="width:${i.pc}%"></i></div></div><div class="kp4"><div class="c"><b>${t.c}</b><span>Campeonatos</span></div><div class="p"><b>${t.cp}</b><span>Copas</span></div><div class="d"><b>${t.d}</b><span>Descensos</span></div><div><b>${t.t}</b><span>Torneos</span></div></div>`:'<p class="note" style="margin:0">Sumate como jugador al grupo (Jugadores → Agregar como jugador) para tener nivel, marcos y efectos.</p>'}</div></div>`}
 function lookCard(){const u=USER.uid,L=lookOf(u);
   return `<div class="card"><h3>Mi apariencia</h3>
 ${CHARS_ON?`<button class="pri" style="width:100%;margin:10px 0 0" onclick="CHD=null;go({s:'char'})">🚪 Vestidor</button>`:''}
-<div class="row2" style="margin-top:10px"><button onclick="pickImg('av')">📷 Foto</button><button onclick="pickImg('bn')">🖼️ Portada</button></div>
-<div class="row2" style="margin-top:8px"><button class="ghost" onclick="clearImg('av')">Quitar foto</button><button class="ghost" onclick="clearImg('bn')">Quitar portada</button></div>
-<p class="note" style="margin:14px 0 6px">Tu estado</p>
+<p class="note" style="margin:10px 0 6px">Tu estado</p>
 <input class="in" id="bio" maxlength="60" placeholder="¿Qué estás jugando? ¿Cómo andás?" value="${esc(L.bio||'')}" onchange="setBio(this.value)">
 <div class="emo">${['🎮','🔥','😴','🏆','💀','⚽','🍕','🎧'].map(e=>`<button class="${(L.bio||'').startsWith(e)?'on':''}" onclick="setEmo('${e}')" aria-label="Emoji ${e}">${e}</button>`).join('')}</div>
 <p class="note" style="margin:14px 0 0">Tu color</p><div class="sws">${COLORS.map(c=>`<button class="sw ${L.color===c?'on':''}" style="background:${c}" aria-label="Color ${c}" onclick="setColor('${c}')"></button>`).join('')}<button class="ghost" style="min-height:0;padding:4px 10px" onclick="setColor('')">Sin color</button></div>
-<p class="note">Fotos JPG, PNG o WebP: se achican solas. También podés usar GIFs animados: foto hasta 250 KB y portada hasta 600 KB.</p></div>`}
+</div>`}
+function imgMenu(k){const old=document.getElementById('imged');if(old)old.remove();const av=k==='av',u=USER.uid,has=av?!!lookOf(u).av:!!BAN[u];
+  const d=document.createElement('div');d.id='imged';d.className='imged';
+  d.innerHTML=`<div class="imgp"><h3>${av?'Foto de perfil':'Portada'}</h3><div style="display:flex;flex-direction:column;gap:8px"><button class="pri" id="im-pk">${av?'📷 Elegir foto':'🖼️ Elegir portada'}</button>${has?`<button class="ghost" id="im-rm">${av?'Quitar foto':'Quitar portada'}</button>`:''}<button id="im-x">Cancelar</button></div><p class="note" style="text-align:center;margin:12px 0 0">JPG, PNG o WebP se achican solos. También GIF animado: ${av?'foto hasta 250 KB':'portada hasta 600 KB'}.</p></div>`;
+  document.body.appendChild(d);const close=()=>d.remove();
+  d.querySelector('#im-x').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});
+  d.querySelector('#im-pk').onclick=()=>{close();pickImg(k)};
+  const rm=d.querySelector('#im-rm');if(rm)rm.onclick=()=>{close();clearImg(k)}}
 function lvlCard(){const me=myF();if(!me)return'';const i=lvInfo(me.id),tc=cosCtx(),LF=[...FRAMES,...FXS];
   let nx=null;for(let k=i.l+1;k<=10&&!nx;k++){const r=LF.filter(x=>x.lv===k&&!cosOk(me.id,x,tc));if(r.length)nx={l:k,it:r[0],kind:FRAMES.includes(r[0])?'Marco':'Efecto'}}
   const ini=esc(ME.nick.slice(0,1).toUpperCase());
