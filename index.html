@@ -624,7 +624,64 @@ body.cg{--acc2:var(--acc);background:radial-gradient(900px 520px at 85% -8%,colo
 .ngemo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.ngemo button{min-height:44px;font-size:22px;padding:0}.ngemo button.on{outline:2px solid var(--acc)}
 .tabs.col{flex-direction:column;align-items:stretch}.tabs.col button{text-align:left}
 </style>
-</head>
+<style>#cp-root,#cp-root *{box-sizing:border-box}
+.cp-full{position:fixed;inset:0;z-index:9000;overflow:hidden;background:#0d0a12;color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif;display:flex;justify-content:center}
+.cp-col{position:relative;width:100%;max-width:430px;height:100%;display:flex;flex-direction:column}
+.cp-hd{font-family:var(--hd,'Chakra Petch'),system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.cp-btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font:700 13px 'Chakra Petch',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;cursor:pointer}
+.cp-btn.pri{border:0;background:linear-gradient(135deg,#c6ff3d,#2ee67a);color:#0a1204}
+.cp-btn[disabled]{opacity:.45;cursor:default}
+.cp-chip{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:#d4cde0;font:600 14px 'Space Grotesk',system-ui,sans-serif;padding:0 14px;display:flex;align-items:center;cursor:pointer}
+.cp-chip.on{border-color:var(--acc);background:rgba(198,255,61,.1);color:var(--acc)}
+.cp-lbl{font-family:'Chakra Petch',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;font-size:12px;font-weight:600;color:var(--mut);margin:0 0 8px}
+.cp-av{position:relative;display:block;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--cpr,#c6ff3d)}
+.cp-av img{width:100%;height:100%;display:block;object-fit:cover}
+.cp-bub{background:var(--panel2);border:1px solid var(--line);border-radius:18px 18px 18px 5px;padding:11px 15px;font-size:15px;line-height:1.4}
+.cp-me{align-self:flex-end;background:linear-gradient(135deg,#c6ff3d,#2ee67a);color:#0a1204;border-radius:18px 18px 5px 18px;padding:10px 14px;font-size:14.5px;font-weight:600;max-width:82%}
+.cp-tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:#d4cde0;background:rgba(13,10,18,.6)}
+.cp-video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.cp-fade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,10,18,0) 55%,#0d0a12 100%);pointer-events:none}
+@keyframes cpfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes cppp{0%{transform:scale(1)}30%{transform:scale(.82,1.12)}60%{transform:scale(1.14,.9)}100%{transform:scale(1)}}
+@keyframes cpwv{0%{box-shadow:0 0 0 0 rgba(198,255,61,.5)}100%{box-shadow:0 0 0 18px rgba(198,255,61,0)}}
+@keyframes cpup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes cpfd{from{opacity:0}to{opacity:1}}
+@keyframes cpbar{from{width:0}to{width:100%}}
+@keyframes cpdot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes cpcf{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(110vh) rotate(540deg)}}
+.cp-fab{position:fixed;z-index:35;right:max(16px,calc((100vw - 640px)/2 + 16px));bottom:calc(94px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;padding:0;border:2px solid var(--cpr,#c6ff3d);overflow:hidden;background:#1b1626;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 4px rgba(198,255,61,.18);animation:cpfl 3s ease-in-out infinite}
+.cp-fab img{width:100%;height:100%;object-fit:cover;display:block}
+.cp-fab.pop{animation:cppp .45s ease-out}
+.cp-fab.wv::after{content:"";position:absolute;inset:-2px;border-radius:50%;animation:cpwv 1.2s ease-out 2}
+.cp-fab .dot{position:absolute;right:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#ff5d73;border:2px solid #1b1626}
+body:has(.champ) .cp-fab,body:has(.imged) .cp-fab,body:has(.mnu) .cp-fab{display:none}
+.cp-scrim{position:fixed;inset:0;z-index:9040;background:rgba(5,6,10,.6);animation:cpfd .2s}
+.cp-sheet{position:fixed;z-index:9050;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;height:min(86vh,700px);background:#120e1a;border:1px solid var(--acc);border-bottom:0;border-radius:26px 26px 0 0;overflow:hidden;display:flex;flex-direction:column;animation:cpup .3s ease-out}
+.cp-msgs{flex:1;min-height:0;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.cp-go{display:block;align-self:flex-start;min-height:44px;border-radius:12px;border:1px solid var(--acc);background:rgba(198,255,61,.1);color:var(--acc);font:700 13px 'Chakra Petch',system-ui,sans-serif;text-transform:uppercase;padding:0 14px;cursor:pointer;margin-top:8px}
+.cp-q{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font:600 14.5px 'Space Grotesk',system-ui,sans-serif;text-align:left;padding:0 14px;cursor:pointer}
+.cp-in{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font:15px 'Space Grotesk',system-ui,sans-serif;padding:0 14px;outline:0}
+.cp-in:focus{border-color:var(--acc)}
+.cp-card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.5}
+.cp-pres{position:fixed;inset:0;z-index:8980}
+.cp-presbox{position:absolute;left:14px;right:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:612px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.cp-moment{position:fixed;inset:0;z-index:8985;display:flex;justify-content:center;background:#0d0a12;animation:cpfd .3s;overflow:hidden}
+.cp-cf i{position:absolute;top:-20px;width:8px;height:16px;border-radius:2px;animation:cpcf 3.2s linear infinite}
+.cp-sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.cp-sw.on{border:3px solid #fff}
+.cp-tog{width:52px;height:32px;border-radius:999px;background:#3a2d48;position:relative;flex:none;border:0;padding:0;cursor:pointer}
+.cp-tog::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.cp-tog.on{background:var(--acc)}.cp-tog.on::after{left:24px;background:#0a1204}
+@media (prefers-reduced-motion:reduce){.cp-fab{animation:none}.cp-fab.pop{animation:none}.cp-cf i{animation:none}}
+
+.nv-tr{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.nv-tr::-webkit-scrollbar{display:none}
+.nv-s{flex:none;width:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;padding:8px 24px;overflow:hidden;min-width:0}
+.nv-s:not([style]){align-items:center;text-align:center}
+.nv-m{position:relative;display:flex;max-width:100%}
+.nv-m img{height:auto;width:auto;max-width:100%;max-height:min(54vh,440px);object-fit:contain;border-radius:24px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 6px #181221;display:block}
+.nv-b{position:absolute;top:-8px;right:-8px;background:var(--acc);color:var(--acc-tx);font:700 11px 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:5px 10px;border-radius:999px}
+</style></head>
 <body>
 <div id="app"></div>
 <script>
@@ -646,7 +703,7 @@ const nid=()=>Math.random().toString(36).slice(2,9);
 function migrate(r){if(r&&r.groups&&r.groups.length)return r;const g={id:nid(),name:'Mi grupo',...blank()};if(r&&r.games){g.friends=r.friends||[];g.games=r.games}return{groups:[g],cur:g.id}}
 let S=null;function setS(){S=R.groups.find(g=>g.id===R.cur)||R.groups[0]||null;if(S)R.cur=S.id}
 let USER=null,authChecked=false,ready=false,loginErr='',subs={},tms={};
-const APP_V='5-dic-2026 · q';
+const APP_V='6-dic-2026 · r';
 const isAdminOf=g=>!!(g&&USER&&(g.owner===USER.uid||(g.admins||[]).includes(USER.uid)));
 const canEdit=()=>isAdminOf(S);
 let toastT=null;
@@ -1940,5 +1997,237 @@ window.FB={
 onAuthStateChanged(auth,u=>window.onUser&&window.onUser(u));
 </script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>
-</body>
+<script>(function(){
+const A=k=>'compa/'+k;
+const CH={
+fogon:{n:'Fogón',acc:'#c58a5e',role:'El del asado',tags:['Calentito','Paciente']},
+dante:{n:'Dante',acc:'#4a4aa0',role:'El estratega',tags:['Frío','Calculador']},
+cande:{n:'Cande',acc:'#4a8ac8',role:'La veloz',tags:['Ágil','Competitiva']},
+facu:{n:'Facu',acc:'#c0623a',role:'El pibe del barrio',tags:['Bardero','Leal']},
+nahuel:{n:'Nahuel',acc:'#3a6a8a',role:'El tranquilo',tags:['Sereno','Observador']},
+cacho:{n:'Cacho',acc:'#8a5aa0',role:'El veterano',tags:['Memorioso','Pícaro']},
+mateo:{n:'Mateo',acc:'#7a8ad0',role:'El soñador',tags:['Creativo','Distraído']},
+axel:{n:'Axel',acc:'#8a4aa0',role:'El intenso',tags:['Fuego','Directo']}};
+const KEYS=Object.keys(CH);
+const TONES={Serio:{hi:'Hola. Soy',ok:'Listo.',lose:'Un descenso. Toca revancha.',win:'Campeón. Bien jugado.'},
+Burlón:{hi:'Ey, soy',ok:'Hecho, crack.',lose:'Uh… último. Fue lindo mientras duró.',win:'¡Campeón! Ya me lo veía venir.'},
+Cálido:{hi:'¡Hola! Soy',ok:'¡Listo, con gusto!',lose:'Ánimo, la revancha es tuya.',win:'¡Felicitaciones, te lo merecés!'}};
+const rnd=()=>KEYS[Math.floor(Math.random()*KEYS.length)];
+let CP={k:rnd(),name:null,tone:'Burlón',ring:'#c6ff3d',pres:true,anim:true,seen:{},intro:false};
+const KEY=()=>'ps_cp_'+((typeof USER!=='undefined'&&USER&&USER.uid)||'x');
+const persist=()=>{try{localStorage.setItem(KEY(),JSON.stringify({k:CP.k,name:CP.name,tone:CP.tone,ring:CP.ring,pres:CP.pres,anim:CP.anim,seen:CP.seen,done:CP.intro}))}catch(e){}};
+const loadCP=()=>{try{const o=JSON.parse(localStorage.getItem(KEY())||'null');if(o&&o.done&&CH[o.k]){CP={k:o.k,name:o.name||null,tone:TONES[o.tone]?o.tone:'Burlón',ring:o.ring||'#c6ff3d',pres:o.pres!==false,anim:o.anim!==false,seen:o.seen||{},intro:true};return true}}catch(e){}return false};
+const UKEY=()=>'ps_cp_use_'+((typeof USER!=='undefined'&&USER&&USER.uid)||'x');
+const today=()=>new Date().toISOString().slice(0,10);
+const usedToday=()=>{try{const o=JSON.parse(localStorage.getItem(UKEY())||'null');return o&&o.d===today()?o.n:0}catch(e){return 0}};
+const bump=()=>{try{localStorage.setItem(UKEY(),JSON.stringify({d:today(),n:usedToday()+1}))}catch(e){}};
+const PR={get offline(){return navigator.onLine===false},get limit(){return usedToday()>=15}};
+const nameOf=()=>CP.name||CH[CP.k].n;
+const T=()=>TONES[CP.tone];
+const RINGS=['#c6ff3d','#ff5d73','#3dd6ff','#ffb13d','#b78bff','#ffffff'];
+const root=document.createElement('div');root.id='cp-root';document.body.appendChild(root);
+const $=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const av=(sz,k)=>`<span class="cp-av" style="width:${sz}px;height:${sz}px;--cpr:${CP.ring}"><img src="${A((k||CP.k)+'_cara.webp')}" alt=""></span>`;
+const spr=(pose,h,extra)=>`<img src="${A(CP.k+'_'+pose+'.webp')}" alt="" style="height:${h}px;width:auto;display:block;${extra||''}">`;
+const vid=(k)=>CP.anim?`<video class="cp-video" src="${A(k+'.mp4')}" poster="${A(k+'_poster.jpg')}" autoplay muted loop playsinline></video>`:`<img class="cp-video" src="${A(k+'_poster.jpg')}" alt="">`;
+const clear=(sel)=>root.querySelectorAll(sel).forEach(e=>e.remove());
+const busy=()=>!!root.querySelector('.cp-full,.cp-moment,.cp-sheet,.cp-pres');
+
+/* ---------- Splash + encuentro ---------- */
+const NEWS=[
+{img:'nv2_encuentro',t:'Conocé a tu compañero',d:'Te toca uno al azar entre ocho personajes. Lo podés cambiar cuando quieras.'},
+{img:'nv2_pres',t:'Te presenta cada sección',d:'La primera vez que entrás a un lugar nuevo, te explica qué hay ahí. Una sola vez.'},
+{img:'nv2_chat',t:'Preguntale lo que quieras',d:'Cómo subir de nivel, quién va ganando o dónde está cada cosa. Te lleva directo con un toque.'},
+{img:'nv2_crear',t:'Creá juegos desde el chat',d:'Los admins completan 4 datos con una plantilla guiada. Ves una vista previa y confirmás.'},
+{img:'nv2_moment',t:'Festeja y sufre con vos',d:'Si ganás un torneo, festeja. Si descendés, se pone triste.'},
+{img:'nv2_custom',t:'Hacelo tuyo',d:'Nombre, personaje, color del marco y tono. Lo cambiás desde el menú, en Mi compañero.'}];
+function splash(again){clear('.cp-full');const N=NEWS.length+2;
+const faces=KEYS.map((k,i)=>`<span class="cp-av" style="width:62px;height:62px;--cpr:${CH[k].acc};animation:cpfl ${2.6+i*.23}s ease-in-out ${i*.2}s infinite">${'<img src="'+A(k+'_cara.webp')+'" alt="">'}</span>`).join('');
+const slides=[`<div class="nv-s" style="justify-content:center;gap:22px;text-align:center"><div class="cp-lbl" style="margin:0;color:var(--acc)">Actualización · 5 dic 2026</div><div class="cp-hd" style="font-size:46px;font-weight:700;line-height:1;text-transform:none;letter-spacing:.01em">Play<span style="color:var(--acc)">Stats</span></div><div style="display:grid;grid-template-columns:repeat(4,62px);gap:14px;justify-content:center">${faces}</div><div style="font-size:16px;color:#d4cde0;max-width:300px;margin:0 auto">Llegó tu compañero. Mirá todo lo que cambió antes de entrar.</div></div>`]
+.concat(NEWS.map((n,i)=>`<div class="nv-s"><div class="nv-m"><img src="${A(n.img+'.webp')}" alt=""><span class="nv-b">Nuevo</span></div><div class="cp-hd" style="font-size:22px;font-weight:700;margin-top:14px">${n.t}</div><div style="font-size:15px;color:#d4cde0;margin-top:6px;max-width:330px">${n.d}</div></div>`))
+.concat([`<div class="nv-s" style="justify-content:center;gap:18px;text-align:center"><div class="cp-hd" style="font-size:26px;font-weight:700">Ahora, elegí a tu compañero</div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:300px;margin:0 auto">${KEYS.map(k=>`<span class="cp-av" style="width:56px;height:56px;--cpr:${CH[k].acc}"><img src="${A(k+'_cara.webp')}" alt=""></span>`).join('')}</div><div style="font-size:15px;color:#d4cde0;max-width:310px;margin:0 auto">Todo lo que ya tenías sigue igual: tus tablas, tus torneos y tu perfil.</div></div>`]);
+const e=$(`<div class="cp-full"><div class="cp-col"><div style="display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0"><span class="cp-hd" style="font-size:13px;color:var(--mut)">Novedades</span><button class="cp-chip" id="nv-sk" style="min-height:44px">Saltar</button></div>
+<div id="nv-tr" class="nv-tr">${slides.join('')}</div>
+<div style="padding:8px 20px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px"><div id="nv-dots" style="display:flex;gap:6px;justify-content:center">${slides.map(()=>'<i></i>').join('')}</div><button class="cp-btn pri" id="nv-nx" style="width:100%">Ver novedades</button></div></div></div>`);
+root.appendChild(e);const tr=e.querySelector('#nv-tr'),dots=[...e.querySelectorAll('#nv-dots i')],nx=e.querySelector('#nv-nx');
+let cur=0;const upd=()=>{const w=tr.clientWidth;cur=Math.round(tr.scrollLeft/w);dots.forEach((d,i)=>{d.style.cssText=`height:6px;border-radius:9px;transition:.2s;width:${i===cur?20:6}px;background:${i===cur?'var(--acc)':'#3a2d48'}`});nx.textContent=cur===0?'Ver novedades':cur===N-1?(again?'Listo':'Elegir mi compañero'):'Siguiente'};
+tr.addEventListener('scroll',upd);upd();
+const done=()=>{e.remove();if(!again)encounter(true)};
+nx.onclick=()=>{if(cur>=N-1)done();else tr.scrollTo({left:(cur+1)*tr.clientWidth,behavior:'smooth'})};
+e.querySelector('#nv-sk').onclick=done}
+function encounter(first){clear('.cp-full');const c=CH[CP.k];
+const e=$(`<div class="cp-full"><div class="cp-col" style="overflow:auto">
+<div style="position:relative">${vid(CP.k)}<div class="cp-fade"></div></div>
+<div style="padding:0 20px 20px;display:flex;flex-direction:column;gap:14px;margin-top:-34px;position:relative">
+<div style="display:flex;align-items:flex-end;gap:12px">${av(72)}<div><div class="cp-lbl" style="margin:0">${first?'Te tocó de compañero':'Tu compañero'}</div><div class="cp-hd" style="font-size:26px;font-weight:700">${esc(nameOf())}</div></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="cp-tag" style="color:${c.acc===CP.ring?'#fff':'#d4cde0'}">${c.role}</span>${c.tags.map(t=>`<span class="cp-tag">${t}</span>`).join('')}</div>
+<div class="cp-bub">${T().hi} ${esc(nameOf())}. Te voy a ir mostrando cada rincón de <b>PlayStats</b> a medida que lo descubras, y te ayudo con lo que necesites.</div>
+<button class="cp-btn pri" id="cp-ok">Quedarme con ${esc(nameOf())}</button>
+<div style="display:flex;gap:10px"><button class="cp-btn" style="flex:1" id="cp-re">🎲 Otro al azar</button><button class="cp-btn" style="flex:1" id="cp-pe">Personalizar</button></div>
+</div></div></div>`);
+root.appendChild(e);
+e.querySelector('#cp-ok').onclick=()=>{clear('.cp-full');CP.intro=true;persist();fab();setTimeout(()=>present(),500)};
+e.querySelector('#cp-re').onclick=()=>{let k;do k=rnd();while(k===CP.k);CP.k=k;CP.name=null;encounter(first)};
+e.querySelector('#cp-pe').onclick=()=>custom(()=>encounter(first))}
+
+/* ---------- Personalizar ---------- */
+function custom(back){clear('.cp-sheet,.cp-scrim');let d={k:CP.k,name:CP.name||'',tone:CP.tone,ring:CP.ring,pres:CP.pres,anim:CP.anim};
+const tog=(id,on)=>`<button class="cp-tog${on?' on':''}" id="${id}" aria-label="${id}"></button>`;
+const sc=$('<div class="cp-scrim"></div>');
+const s=$(`<div class="cp-sheet" style="height:min(92vh,760px)"><div class="cp-msgs" style="gap:16px;padding:18px 18px 8px">
+<div class="cp-hd" style="font-size:20px;font-weight:700">Personalizar compañero</div>
+<div><div class="cp-lbl">Nombre</div><input class="cp-in" id="cu-n" style="width:100%" maxlength="14" placeholder="${CH[d.k].n}" value="${esc(d.name)}"></div>
+<div><div class="cp-lbl">Elegí quién</div><div id="cu-k" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div></div>
+<div><div class="cp-lbl">Color del marco</div><div id="cu-r" style="display:flex;gap:10px;flex-wrap:wrap"></div></div>
+<div><div class="cp-lbl">Tono</div><div id="cu-t" style="display:flex;gap:8px"></div></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px"><span>Presentar secciones nuevas</span>${tog('cu-p',d.pres)}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px"><span>Animaciones de portada</span>${tog('cu-a',d.anim)}</div>
+</div><div style="display:flex;gap:10px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)"><button class="cp-btn" style="flex:1" id="cu-x">Cancelar</button><button class="cp-btn pri" style="flex:1" id="cu-s">Guardar</button></div></div>`);
+root.appendChild(sc);root.appendChild(s);
+const draw=()=>{
+s.querySelector('#cu-k').innerHTML=KEYS.map(k=>`<button class="cp-chip${k===d.k?' on':''}" data-k="${k}" style="flex-direction:column;gap:4px;padding:8px 4px;min-height:74px;justify-content:center">${av(40,k)}<span style="font-size:11px">${CH[k].n}</span></button>`).join('');
+s.querySelector('#cu-r').innerHTML=RINGS.map(c=>`<button class="cp-sw${c===d.ring?' on':''}" data-c="${c}" style="background:${c}" aria-label="color"></button>`).join('');
+s.querySelector('#cu-t').innerHTML=Object.keys(TONES).map(t=>`<button class="cp-chip${t===d.tone?' on':''}" data-t="${t}" style="flex:1;justify-content:center">${t}</button>`).join('');
+s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{d.k=b.dataset.k;s.querySelector('#cu-n').placeholder=CH[d.k].n;draw()});
+s.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{d.ring=b.dataset.c;draw()});
+s.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{d.tone=b.dataset.t;draw()})};draw();
+s.querySelector('#cu-p').onclick=e=>{d.pres=!d.pres;e.currentTarget.classList.toggle('on',d.pres)};
+s.querySelector('#cu-a').onclick=e=>{d.anim=!d.anim;e.currentTarget.classList.toggle('on',d.anim)};
+const close=()=>{s.remove();sc.remove()};
+sc.onclick=s.querySelector('#cu-x').onclick=()=>{close();back&&back()};
+s.querySelector('#cu-s').onclick=()=>{const nn=s.querySelector('#cu-n').value.trim();const ch=d.k!==CP.k;CP.k=d.k;CP.name=nn||null;CP.tone=d.tone;CP.ring=d.ring;CP.pres=d.pres;CP.anim=d.anim;persist();close();fab();toast(nameOf()+' guardado');back&&back()}}
+
+/* ---------- FAB ---------- */
+function fab(){clear('.cp-fab');if(!CP.intro)return;
+const b=$(`<button class="cp-fab wv" aria-label="Abrir a ${esc(nameOf())}" style="--cpr:${CP.ring}"><img src="${A(CP.k+'_cara.webp')}" alt=""></button>`);
+b.onclick=()=>{b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(()=>assistant(),160)};
+root.appendChild(b)}
+
+/* ---------- Asistente ---------- */
+const LV=()=>{const m=window.myF&&myF();if(!m)return'';const i=lvInfo(m.id);return i};
+const gmeta=g=>gname(g);
+function ranking(g){const G=S.games[g];if(!G)return[];return G.players.map(id=>({id,p:ptsOf(id)})).sort((a,b)=>b.p.p-a.p.p)}
+const plain=s=>String(s).replace(/<[^>]*>/g,'');
+function answer(q){const t=q.toLowerCase();const has=(...w)=>w.some(x=>t.includes(x));
+if(has('marco','foto','avatar','perfil','banner')) return {a:'Tu foto, tu marco y tu portada se cambian desde Mi perfil. Ahí también está tu copia de seguridad.',go:{l:'Llevame a Mi perfil',o:{s:'profile',menu:false}}};
+if(has('nivel','lvl','subir','puntos')&&!has('quien')){const i=LV();return {a:`Cada campeonato suma 3 puntos, cada copa 2, y cada descenso resta 2. Los niveles arrancan en Novato y llegan hasta Leyenda (63 puntos).${i?` Ahora estás en nivel ${i.l} (${i.r}) con ${i.t.p} puntos.`:''}`,go:{l:'Ver mi nivel',o:{s:'profile',menu:false}}}}
+if(has('quien','gana','lider','va ganando','tabla','ranking')){const g=(S&&v.g&&S.games[v.g])?v.g:'fifa';const r=ranking(g);if(r.length){const top=r.slice(0,3).map((x,i)=>`${i+1}. ${plain(nm(x.id))} — ${x.p.p} pts`).join('\n');return {a:`En ${gmeta(g)} van así:\n${top}`,go:{l:'Ver la tabla',o:{s:'game',g,tab:'table',menu:false}}}}}
+if(has('campe','descen')) return {a:'Al cerrar un torneo, el primero suma un campeonato y el último un descenso. Eso queda en la tabla de cada juego y en la tabla suprema.',go:{l:'Ver tabla suprema',o:{s:'supreme',menu:false}}};
+if(has('torneo nuevo','nuevo torneo','crear torneo','armar torneo')) return {a:'Entrá al juego, andá a la pestaña Nuevo, elegí liga o copa y anotá a los jugadores.',go:{l:'Llevame a FIFA',o:{s:'game',g:'fifa',tab:'new',menu:false}}};
+if(has('amigo','agregar jugador','invitar')) return {a:'Los amigos con cuenta se agregan desde Amigos. Los jugadores del grupo se cargan desde Jugadores.',go:{l:'Llevame a Amigos',o:{s:'social',err:'',msg:'',found:null,menu:false}}};
+if(has('resultado','cargar','partido')) return {a:'Cargar resultados hablando conmigo va a estar muy pronto. Por ahora se cargan desde el fixture del torneo.',go:{l:'Ver torneo en curso',o:{s:'game',g:'fifa',tab:'tours',menu:false}}};
+if(has('compañero','companero','personaliz','nombre')) return {a:'Podés cambiarme el nombre, el aspecto y el tono cuando quieras.',act:{l:'Personalizar',f:()=>custom(()=>assistant())}};
+return {a:'Eso todavía no lo tengo claro. Probá con alguna de estas:',sug:true}}
+function assistant(){clear('.cp-sheet,.cp-scrim');const sc=$('<div class="cp-scrim"></div>');
+const s=$(`<div class="cp-sheet"><div style="position:relative;flex:none;height:96px;overflow:hidden"><img src="${A(CP.k+'_poster.jpg')}" alt="" style="width:100%;height:100%;object-fit:cover;opacity:.6"><div class="cp-fade" style="background:linear-gradient(to bottom,rgba(18,14,26,0),#120e1a)"></div></div>
+<div style="display:flex;align-items:center;gap:12px;padding:0 16px 10px;margin-top:-30px;position:relative">${av(54)}<div style="flex:1"><div class="cp-hd" style="font-size:18px;font-weight:700">${esc(nameOf())}</div><div style="font-size:12px;color:var(--mut)">${PR.offline?'Sin conexión':'Tu compañero'}</div></div><button class="cp-chip" id="as-x" aria-label="Cerrar" style="min-width:44px;justify-content:center">✕</button></div>
+<div class="cp-msgs" id="as-m"></div>
+<div id="as-c" style="display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;flex:none"></div>
+<form id="as-f" style="display:flex;gap:8px;padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)"><input class="cp-in" id="as-i" placeholder="Preguntame algo…" autocomplete="off"><button class="cp-btn pri" style="width:52px;padding:0" aria-label="Enviar">➤</button></form></div>`);
+root.appendChild(sc);root.appendChild(s);
+const M=s.querySelector('#as-m'),C=s.querySelector('#as-c'),I=s.querySelector('#as-i');
+const close=()=>{s.remove();sc.remove()};sc.onclick=s.querySelector('#as-x').onclick=close;
+const bot=(h)=>{const d=$(`<div style="display:flex;gap:8px;align-items:flex-end;max-width:92%">${av(30)}<div class="cp-bub" style="white-space:pre-line">${h}</div></div>`);M.appendChild(d);M.scrollTop=M.scrollHeight;return d};
+const me=t=>{M.appendChild($(`<div class="cp-me">${esc(t)}</div>`));M.scrollTop=M.scrollHeight};
+const chips=(arr)=>{C.innerHTML='';arr.forEach(([l,f])=>{const b=$(`<button class="cp-chip" style="flex:none;white-space:nowrap">${l}</button>`);b.onclick=f;C.appendChild(b)})};
+const base=()=>chips([['Cómo cambio mi marco',()=>ask('Cómo cambio mi marco')],['Crear un juego nuevo',()=>ask('Crear un juego nuevo')],['Quién va ganando',()=>ask('Quién va ganando')],['Cargar un resultado (pronto)',()=>ask('Cargar un resultado')]]);
+const think=(cb)=>{const d=$(`<div style="display:flex;gap:8px;align-items:flex-end;max-width:92%;margin-top:${CP.anim?96:96}px"><span style="flex:none">${av(30)}</span><div class="cp-bub" style="position:relative;display:flex;gap:5px;padding:14px 16px"><span style="position:absolute;left:18px;bottom:calc(100% - 5px);pointer-events:none;line-height:0">${spr('piensa',100,'transform:scaleX(-1)')}</span><i style="width:7px;height:7px;border-radius:50%;background:#d4cde0;animation:cpdot 1s infinite"></i><i style="width:7px;height:7px;border-radius:50%;background:#d4cde0;animation:cpdot 1s .2s infinite"></i><i style="width:7px;height:7px;border-radius:50%;background:#d4cde0;animation:cpdot 1s .4s infinite"></i></div></div>`);M.appendChild(d);M.scrollTop=M.scrollHeight;setTimeout(()=>{d.remove();cb()},1000)};
+const ask=(q)=>{me(q);const t=q.toLowerCase();
+if(PR.offline){bot('No tengo conexión ahora. Mientras tanto te dejo las preguntas frecuentes.');return}
+if(PR.limit){bot('Llegaste al límite diario de 15 consultas. Mañana volvemos a charlar. Mientras tanto, las preguntas frecuentes siguen disponibles.');return}
+bump();
+if(/(crear|nuevo|agregar|armar).*(juego)|juego nuevo/.test(t)){think(()=>createFlow(bot,me,chips,base,close));return}
+think(()=>{const r=answer(q);const d=bot(esc(r.a));if(r.go){const b=$(`<button class="cp-go">${r.go.l} →</button>`);b.onclick=()=>{close();go(r.go.o)};d.querySelector('.cp-bub').appendChild(b)}
+if(r.act){const b=$(`<button class="cp-go">${r.act.l}</button>`);b.onclick=()=>{close();r.act.f()};d.querySelector('.cp-bub').appendChild(b)}
+if(r.sug)base()})};
+s.querySelector('#as-f').onsubmit=e=>{e.preventDefault();const q=I.value.trim();if(!q)return;I.value='';ask(q)};
+if(PR.offline){bot(`${T().hi} ${esc(nameOf())}. Estoy sin conexión, pero acá van las preguntas frecuentes.`);chips([['Cómo cambio mi marco',()=>ask('Cómo cambio mi marco')],['Cómo subo de nivel',()=>ask('Cómo subo de nivel')]])}
+else if(PR.limit)bot('Hoy ya hablamos bastante: llegaste al límite diario de consultas. Volvé mañana.');
+else{bot(`${T().hi} ${esc(nameOf())}. ¿En qué te doy una mano?`);base()}}
+
+const TPL='Nombre: Mario Kart\nTorneos: liga y copa\nEmpates: no\nPuntos por ganar: 3';
+const TPL1=TPL.replace(/\n/g,' · ');
+function parseGame(q){const re=/(nombre|torneos?|empates?|puntos(?:\s+por\s+ganar)?|emoji)\s*[:=]\s*/gi;const f={};let m,last=null,idx=0;const hits=[];
+while((m=re.exec(q)))hits.push({k:m[1].toLowerCase(),s:m.index,e:re.lastIndex});
+hits.forEach((h,i)=>{const end=i+1<hits.length?hits[i+1].s:q.length;const key=h.k.startsWith('nom')?'n':h.k.startsWith('tor')?'t':h.k.startsWith('emp')?'e':h.k.startsWith('pun')?'p':'j';f[key]=q.slice(h.e,end).replace(/[\s·;,|\n]+$/,'').trim()});
+const errs=[];if(!hits.length)return{errs:['No encontré ningún campo.'],none:true};
+const n=(f.n||'').slice(0,20);if(!f.n)errs.push('Falta el campo «Nombre».');else if(n.length<2)errs.push('El nombre tiene que tener al menos 2 letras.');else if(gms().some(x=>gname(x).toLowerCase()===n.toLowerCase()))errs.push(`Ya existe un juego llamado «${n}». Elegí otro nombre.`);
+let modes;if(!f.t)errs.push('Falta el campo «Torneos» (liga, copa o liga y copa).');else{const t=f.t.toLowerCase();modes=/(liga).*(copa)|(copa).*(liga)|ambos|los dos/.test(t)?'both':/^copa/.test(t)?'copa':/^liga/.test(t)?'liga':null;if(!modes)errs.push('En «Torneos» escribí: liga, copa o liga y copa.')}
+let draw;if(!f.e)errs.push('Falta el campo «Empates» (sí o no).');else{const e=f.e.toLowerCase().replace(/[íi]/,'i');if(/^(si|s)\b/.test(e))draw=true;else if(/^no\b/.test(e))draw=false;else errs.push('En «Empates» escribí: sí o no.')}
+let pw=3;if(!f.p)errs.push('Falta el campo «Puntos por ganar» (un número del 1 al 10).');else{const x=parseInt(f.p,10);if(!(x>=1&&x<=10))errs.push('En «Puntos por ganar» escribí un número del 1 al 10.');else pw=x}
+let em=(f.j||'').trim();if(em&&em.length>4)em=Array.from(em)[0];
+if(!em){const lo=(n+' '+(f.n||'')).toLowerCase();em=/kart|carrera|race|f1/.test(lo)?'🏎️':/smash|tekken|mortal|pelea/.test(lo)?'🥊':/futbol|fifa|pes|pro evo|soccer/.test(lo)?'⚽':/basket|nba/.test(lo)?'🏀':/call|fort|shoot|valorant/.test(lo)?'🎯':'🎮'}
+return{errs,g:{n,e:em,color:'#3dd6ff',draw:!!draw,pw,pd:draw?1:0,modes}}}
+function createFlow(bot,me,chips,base,close){
+if(!canEdit()){bot('Solo los administradores del grupo pueden agregar juegos. Pedile a un admin que lo cree o que te dé permiso.');base();return}
+const I=()=>document.getElementById('as-i');
+I().placeholder='Nombre: … · Torneos: … · Empates: … · Puntos por ganar: …';const fill=(t)=>{I().value=t;I().focus()};
+const d=bot('Para crear un juego necesito 4 datos, siempre con este formato:');
+const card=$(`<div class="cp-card"><div style="white-space:pre-line;font-weight:600">${esc(TPL)}</div><div style="color:var(--mut);font-size:12.5px;margin-top:8px;line-height:1.45">Torneos: liga, copa o liga y copa<br>Empates: sí o no<br>Puntos por ganar: del 1 al 10<br>Opcional: Emoji: 🏎️</div><div style="display:flex;gap:8px;margin-top:10px"><button class="cp-btn pri" style="flex:1;min-height:44px" id="tp-use">Usar plantilla</button></div></div>`);
+d.querySelector('.cp-bub').appendChild(card);document.getElementById('as-m').scrollTop=1e5;
+card.querySelector('#tp-use').onclick=()=>fill(TPL1);
+chips([['Pegar la plantilla',()=>fill(TPL1)],['Ver un ejemplo completo',()=>{me('Ver un ejemplo completo');bot('Por ejemplo:\nNombre: Smash Bros · Torneos: liga · Empates: no · Puntos por ganar: 3 · Emoji: 🥊')}]]);
+const f=document.getElementById('as-f');f.onsubmit=e=>{e.preventDefault();const q=I().value.trim();if(!q)return;I().value='';parse(q)};
+function parse(q){me(q);const r=parseGame(q);
+if(r.errs.length){setTimeout(()=>{const dd=bot(r.none?'No pude leer eso. Para que no haya errores, usá la estructura de arriba, un dato por campo.':'Casi. Corregí esto y mandalo de nuevo:\n• '+r.errs.map(esc).join('\n• '));const b=$('<button class="cp-go">Pegar la plantilla</button>');b.onclick=()=>fill(TPL1);dd.querySelector('.cp-bub').appendChild(b);document.getElementById('as-m').scrollTop=1e5},600);return}
+const g=r.g;setTimeout(()=>{const dd=bot('Esto voy a crear:');const cd=$(`<div class="cp-card"><div style="font-size:24px">${g.e}</div><b>${esc(g.n)}</b><div>Torneos: ${g.modes==='both'?'liga y copa':g.modes}</div><div>${g.draw?'Con empates (1 punto)':'Sin empates'} · ${g.pw} por ganar</div><div style="display:flex;gap:8px;margin-top:10px"><button class="cp-btn pri" style="flex:1" id="cf-ok">Crear</button><button class="cp-btn" style="flex:1" id="cf-ed">Editar</button></div></div>`);
+dd.querySelector('.cp-bub').appendChild(cd);document.getElementById('as-m').scrollTop=1e5;
+cd.querySelector('#cf-ed').onclick=()=>{cd.remove();fill(`Nombre: ${g.n}\nTorneos: ${g.modes==='both'?'liga y copa':g.modes}\nEmpates: ${g.draw?'sí':'no'}\nPuntos por ganar: ${g.pw}\nEmoji: ${g.e}`.replace(/\n/g,' · '))};
+cd.querySelector('#cf-ok').onclick=()=>{const id=mkGame(g);if(!id){bot('No pude crearlo. Revisá que el nombre no exista y probá de nuevo.');return}close();toast('¡'+g.n+' creado!');go({s:'game',g:id,tab:'table',menu:false})}},600)}}
+
+/* ---------- Presentaciones ---------- */
+const PRES={home:['Tu cueva','Acá están tus juegos y tu nivel. Tocá uno para ver su tabla y sus torneos.'],
+game:['Un juego','Tabla con campeonatos y descensos, torneos y la pestaña Nuevo para armar el próximo.'],
+tour:['Un torneo','El fixture: cargá partido por partido. Al cerrar, hay campeón y descenso.'],
+vitrina:['La vitrina','Todos los títulos del grupo, ordenados por quién más ganó.'],
+supreme:['Tabla suprema','Suma todos los juegos juntos para ver quién manda en el grupo.'],
+profile:['Tu perfil','Tu foto, tu nivel y tu copia de seguridad.'],
+social:['Amigos','Sumá amigos con cuenta e invitalos a tus grupos.'],
+groups:['Grupos','Cambiá de grupo o creá uno nuevo con tu código.'],
+friends:['Jugadores','La lista de jugadores del grupo. Se anotan en las tablas.'],
+h2h:['Mano a mano','Elegí dos jugadores y mirá cómo les fue entre ellos.'],
+salon:['Salón de títulos','El recorrido histórico de cada campeón.'],
+newgame:['Agregar juego','Armá un juego propio con sus reglas, en pocos pasos.']};
+const TOT=Object.keys(PRES).length;
+function present(){if(!CP.intro||!CP.pres||busy()||(typeof CHAMP!=='undefined'&&CHAMP))return;const k=v.s;if(!PRES[k]||CP.seen[k])return;CP.seen[k]=1;persist();
+const n=Object.keys(CP.seen).length,p=PRES[k];
+const e=$(`<div class="cp-pres"><div style="position:absolute;inset:0;background:rgba(5,6,10,.55)"></div><div class="cp-presbox"><div style="align-self:flex-start;margin-left:14px;margin-bottom:-6px;position:relative;z-index:1">${spr('explica',150)}</div>
+<div class="cp-bub" style="border-color:var(--acc);border-radius:18px;margin-top:-14px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">${av(26)}<b class="cp-hd" style="font-size:15px">${p[0]}</b></div>${p[1]}
+<div style="display:flex;gap:5px;margin:10px 0 2px">${Array.from({length:TOT},(_,i)=>`<i style="width:${i<n?14:6}px;height:6px;border-radius:9px;background:${i<n?'var(--acc)':'#3a2d48'}"></i>`).join('')}</div><div class="note" style="margin:0;font-size:12px">${n} de ${TOT} secciones descubiertas</div></div>
+<button class="cp-btn pri" id="pr-ok">Entendido</button><button class="cp-btn" id="pr-no" style="min-height:44px">No mostrar más presentaciones</button></div></div>`);
+root.appendChild(e);e.querySelector('#pr-ok').onclick=()=>e.remove();e.querySelector('#pr-no').onclick=()=>{CP.pres=false;persist();e.remove();toast('Presentaciones desactivadas')}}
+
+/* ---------- Campeón / Descenso ---------- */
+function moment(kind,name,gn){clear('.cp-moment');const win=kind==='c';
+const col=win?'#c6ff3d':'#ff5d73';
+const conf=win?Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#c6ff3d','#ffb13d','#3dd6ff','#ff5d73'][i%4]};animation-delay:${(i%9)*.3}s"></i>`).join(''):'';
+const e=$(`<div class="cp-moment"><div style="position:absolute;inset:0;background:url(${A(CP.k+'_poster.jpg')}) center/cover;filter:blur(24px) brightness(.35);transform:scale(1.2)"></div><div class="cp-cf">${conf}</div>
+<div class="cp-col" style="justify-content:center;align-items:center;gap:14px;padding:24px;text-align:center">
+<div class="cp-hd" style="font-size:38px;font-weight:700;color:${col}">${win?'¡Campeón!':'Descenso'}</div>
+<div style="font-size:18px">${esc(name)} · ${esc(gn)}</div>${spr(win?'festeja':'triste',300,'filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))')}
+<div class="cp-bub" style="border-radius:18px">${win?T().win:T().lose}</div>
+<button class="cp-btn pri" style="width:100%" id="mo-ok">Continuar</button></div></div>`);
+root.appendChild(e);e.querySelector('#mo-ok').onclick=()=>e.remove()}
+const _fin=window.finishT;
+window.finishT=function(){let st=null,g=v.g;try{st=standings(curT())}catch(x){}
+const prev=CHAMPON;CHAMPON=false;try{_fin()}finally{CHAMPON=prev}
+if(!st||!CP.intro)return;const me=myF&&myF();if(!me)return;
+if(st[0].p===me.id)moment('c',plain(nm(me.id)),gname(g));
+else if(st[st.length-1].p===me.id)moment('d',plain(nm(me.id)),gname(g))};
+
+/* ---------- Menú y render ---------- */
+const _mp=window.menuPanel;
+window.menuPanel=function(){let h=_mp();return h.replace('<div class="msec">Cuenta</div>',`<div class="msec">Compañero</div><button class="mit" role="menuitem" onclick="window.__cpOpen()"><span class="mie"><img src="${A(CP.k+'_cara.webp')}" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;vertical-align:middle"></span><span class="mil">Mi compañero · ${esc(nameOf())}</span><span class="mic">›</span></button><button class="mit" role="menuitem" onclick="window.__cpNews()"><span class="mie">✨</span><span class="mil">Novedades</span><span class="mic">›</span></button><div class="msec">Cuenta</div>`)};
+window.__cpNews=()=>{go({menu:false});setTimeout(()=>splash(true),50)};
+window.__cpOpen=()=>{go({menu:false});setTimeout(()=>custom(()=>{}),50)};
+const _r=window.render;
+let started=false;
+window.render=function(a){const r=_r.apply(this,arguments);try{
+if(!started&&typeof USER!=='undefined'&&USER&&typeof S!=='undefined'&&S){started=true;if(loadCP()){fab()}else setTimeout(splash,700)}
+if(CP.intro)setTimeout(present,450)}catch(x){}return r};
+
+
+})();
+</script></body>
 </html>
