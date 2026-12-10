@@ -707,6 +707,74 @@ body:has(.champ) .cp-fab,body:has(.imged) .cp-fab,body:has(.mnu) .cp-fab{display
 .nv-m{position:relative;display:flex;max-width:100%}
 .nv-m img{height:auto;width:auto;max-width:100%;max-height:min(54vh,440px);object-fit:contain;border-radius:24px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 6px #181221;display:block}
 .nv-b{position:absolute;top:-8px;right:-8px;background:var(--acc);color:var(--acc-tx);font:700 11px 'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:5px 10px;border-radius:999px}
+</style><style>body.xmas{--bg:#08140f;--panel:#10231b;--panel2:#17302a;--line:#2c5143;--tx:#f6f0e4;--mut:#9fb8a8;--acc:#ffd24a;--acc-tx:#2a1c00;--acc2:#ff4d5e;--hot:#ff4d5e;--ok:#4dffa6;--bad:#ff6b6b;--gold:#ffd24a}
+body.xmas .cp-btn.pri,body.xmas .cp-me{background:linear-gradient(135deg,#ffd24a,#ff9a3d);color:#2a1c00}
+body.xmas .cp-sheet{background:#0c1b14}
+body.xmas .cp-full,body.xmas .cp-moment{background:#08140f}
+body.xmas .cp-fab{box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 4px rgba(255,77,94,.25)}
+body.xmas .pri{box-shadow:0 6px 22px rgba(255,210,74,.22)}
+body.xmas .logo b{color:var(--acc)}
+body.xmas .card{border-color:#2c5143}
+body.xmas .gnav{background:rgba(10,24,18,.9)}
+/* garland */
+#xm-gar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:30px;z-index:6;pointer-events:none;overflow:hidden}
+#xm-gar svg{position:absolute;left:0;top:0;width:100%;height:20px}
+#xm-gar i{position:absolute;top:6px;width:9px;height:13px;border-radius:50% 50% 55% 55%;transform-origin:50% 0;animation:xmtw 1.8s ease-in-out infinite}
+#xm-gar i::before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;background:#1c3a2c;border-radius:1px}
+@keyframes xmtw{0%,100%{opacity:1;filter:brightness(1.15)}50%{opacity:.45;filter:brightness(.7)}}
+#xm-snow{position:fixed;inset:0;z-index:7;pointer-events:none;width:100%;height:100%}
+body:not(.xmas) #xm-gar,body:not(.xmas) #xm-snow,body:not(.xmas) .xm-home{display:none}
+/* home card */
+.xm-home{position:relative;margin:0 0 16px;padding:16px;border-radius:20px;border:1px solid #5c2a31;background:linear-gradient(135deg,rgba(255,77,94,.20),rgba(46,230,122,.10) 70%),var(--panel);overflow:hidden}
+.xm-home::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(135deg,#ff4d5e 0 10px,#f6f0e4 10px 20px)}
+.xm-t{font:700 12px var(--hd);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:4px 0 4px}
+.xm-h{font:700 24px/1.1 var(--hd);margin:0 0 12px;text-wrap:balance}
+.xm-cd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.xm-cd div{background:rgba(8,20,15,.7);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.xm-cd b{display:block;font:700 26px var(--hd);color:var(--acc);line-height:1}
+.xm-cd span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.xm-row{display:flex;gap:8px;flex-wrap:wrap}
+.xm-row button{flex:1 1 140px;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--tx);font:700 13px var(--hd);text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.xm-row button.pri{border:0;background:linear-gradient(135deg,#ff4d5e,#ff8a3d);color:#fff}
+/* overlays */
+.xm-full{position:fixed;inset:0;z-index:9200;display:flex;justify-content:center;background:#08140f;color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif;animation:cpfd .25s}
+.xm-col{position:relative;width:100%;max-width:430px;height:100%;display:flex;flex-direction:column}
+.xm-sl{flex:none;width:100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 24px;text-align:center;gap:14px;min-width:0;overflow:hidden}
+.xm-tr{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.xm-tr::-webkit-scrollbar{display:none}
+.xm-fr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:340px}
+.xm-fr div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#d8e6dc}
+.xm-fr .cp-av{width:62px;height:62px}
+.xm-img{max-height:min(54vh,440px);max-width:100%;width:auto;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 6px #0f241b;display:block}
+.xm-tag{display:inline-block;background:#ff4d5e;color:#fff;font:700 11px var(--hd);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.xm-pl{display:flex;flex-wrap:wrap;gap:8px}
+.xm-pl button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font:600 14px 'Space Grotesk',sans-serif;padding:0 14px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.xm-pl button.on{border-color:var(--acc);background:rgba(255,210,74,.12);color:var(--acc)}
+.xm-pl button.done{opacity:.5}
+.xm-in{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font:15px 'Space Grotesk',sans-serif;padding:0 14px;width:100%;outline:0}
+.xm-in:focus{border-color:var(--acc)}
+.xm-gift{font-size:84px;animation:xmpop .6s var(--spring,ease-out)}
+@keyframes xmpop{from{transform:scale(.3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.xm-tab{position:fixed;z-index:9100;left:0;top:30%;width:34px;height:96px;border:1px solid var(--line);border-left:0;border-radius:0 12px 12px 0;background:rgba(10,24,18,.92);color:var(--acc);font:700 11px var(--hd);letter-spacing:.08em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);cursor:pointer;padding:0}
+.xm-dr{position:fixed;z-index:9201;left:0;top:0;bottom:0;width:min(310px,88vw);background:#0c1b14;border-right:1px solid var(--acc);padding:18px 14px;overflow:auto;display:flex;flex-direction:column;gap:8px;animation:cpup .2s;color:var(--tx);font-family:'Space Grotesk',system-ui,sans-serif}
+.xm-dr .b{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font:700 13px var(--hd);text-transform:uppercase;cursor:pointer}
+.xm-dr .t{display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:8px;font-size:14px}
+@media (prefers-reduced-motion:reduce){#xm-gar i{animation:none}.xm-gift{animation:none}}
+
+/* nieve acumulada */
+body.xmas .big,body.xmas .prow,body.xmas .tcd,body.xmas .t-item{position:relative}
+.xm-cap{position:absolute;left:8px;right:8px;top:-1px;height:11px;pointer-events:none;z-index:2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M0,0H200V3 Q190,19 181,3 Q171,15 161,3 Q154,15 146,3 Q136,15 127,3 Q116,19 105,3 Q98,15 91,3 Q81,25 71,3 Q64,19 56,3 Q48,25 41,3 Q34,15 27,3 Q18,15 10,3 Q5,25 0,3Z' fill='%23b9cfec' transform='translate(0,1.4)'/%3E%3Cpath d='M0,0H200V3 Q190,19 181,3 Q171,15 161,3 Q154,15 146,3 Q136,15 127,3 Q116,19 105,3 Q98,15 91,3 Q81,25 71,3 Q64,19 56,3 Q48,25 41,3 Q34,15 27,3 Q18,15 10,3 Q5,25 0,3Z' fill='%23f7fbff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.xm-lt{position:relative;display:inline-block}
+.xm-capl{position:absolute;left:-1px;right:-1px;top:-6px;height:10px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0,12V8 Q7,2 14,8 Q21,2 28,8 Q37,-2 46,8 Q54,4 62,8 Q74,0 85,8 Q96,2 107,8 Q114,2 122,8 Q132,4 141,8 Q152,4 163,8 Q174,4 186,8 Q193,2 200,8V12Z' fill='%23b9cfec' transform='translate(0,1.4)'/%3E%3Cpath d='M0,12V8 Q7,2 14,8 Q21,2 28,8 Q37,-2 46,8 Q54,4 62,8 Q74,0 85,8 Q96,2 107,8 Q114,2 122,8 Q132,4 141,8 Q152,4 163,8 Q174,4 186,8 Q193,2 200,8V12Z' fill='%23f7fbff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}
+body:not(.xmas) .xm-cap,body:not(.xmas) .xm-capl{display:none}
+/* pantalla de carga navideña */
+.xml{width:100%;height:auto;position:relative!important;animation:xmfl 3.2s ease-in-out infinite;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+.ldv.xmld{aspect-ratio:auto;margin-top:0}
+@keyframes xmfl{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.xml{animation:none}}
+.xmld video{display:none!important}.ldv.xmld.on img{opacity:1!important}
+.ld img.xml{width:100%;height:auto;border-radius:0;box-shadow:none;animation:xmfl 3.2s ease-in-out infinite;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+.ld .ldv.xmld{width:min(300px,78vw)}
+@media (prefers-reduced-motion:reduce){.ld img.xml{animation:none}}
 </style></head>
 <body>
 <div id="app"></div>
@@ -728,8 +796,8 @@ let R={groups:[],cur:null};
 const nid=()=>Math.random().toString(36).slice(2,9);
 function migrate(r){if(r&&r.groups&&r.groups.length)return r;const g={id:nid(),name:'Mi grupo',...blank()};if(r&&r.games){g.friends=r.friends||[];g.games=r.games}return{groups:[g],cur:g.id}}
 let S=null;function setS(){S=R.groups.find(g=>g.id===R.cur)||R.groups[0]||null;if(S)R.cur=S.id}
-let USER=null,authChecked=false,ready=false,loginErr='',subs={},tms={};
-const APP_V='6-dic-2026 · t';
+let USER=null,authChecked=false,ready=false,loginErr='',subs={},tms={},LSTEP='',LWD=null;
+const APP_V='9-dic-2026 · v';
 const isAdminOf=g=>!!(g&&USER&&(g.owner===USER.uid||(g.admins||[]).includes(USER.uid)));
 const canEdit=()=>isAdminOf(S);
 let toastT=null;
@@ -849,23 +917,24 @@ function watch(g){if(subs[g.id])return;subs[g.id]=FB.watch(g.id,s=>{
   if(d.json&&d.json!==gData(x)){try{const p=JSON.parse(d.json);x.friends=p.friends||[];x.games=p.games||x.games;x.tOv=p.tOv||{};normalize();ch=true}catch(e){}}
   if(ch)softRender()},()=>{dropLocal(g.id);afterDrop().then(softRender).catch(()=>{})})}
 async function loadAll(){
-  ME=await FB.getProfile(USER.uid);PROF={};LOOK={};BAN={};if(ME)PROF[USER.uid]=ME;
-  const ud=await FB.getUser(USER.uid);const gids=(ud&&ud.gids)||[];
+  LSTEP='perfil';ME=await FB.getProfile(USER.uid);PROF={};LOOK={};BAN={};if(ME)PROF[USER.uid]=ME;
+  LSTEP='usuario';const ud=await FB.getUser(USER.uid);const gids=(ud&&ud.gids)||[];
   R={groups:[],cur:(ud&&ud.cur)||null};
-  for(const id of gids){const d=await FB.getGroup(id);if(d)R.groups.push(fromDoc(d))}
+  LSTEP='grupos';for(const id of gids){const d=await FB.getGroup(id);if(d)R.groups.push(fromDoc(d))}
   if(!gids.length&&ud&&ud.json){const old=migrate(JSON.parse(ud.json));for(const og of old.groups)await createG(og.name,{friends:og.friends,games:og.games})}
   if(!R.groups.length){const g=await createG('Mi grupo');R.cur=g.id}
-  setS();normalize();await loadProfiles();R.groups.forEach(watch);saveUser();startSocial();
+  LSTEP='preparando';setS();normalize();LSTEP='perfiles de amigos';await loadProfiles();LSTEP='sincronizando';R.groups.forEach(watch);saveUser();startSocial();LSTEP='';
 }
 window.onUser=async u=>{authChecked=true;USER=u;chGate();ready=false;loginErr='';v.menu=false;
   Object.values(subs).forEach(f=>f());subs={};stopSocial();
   if(!u){R={groups:[],cur:null};S=null;ME=null;PROF={};LOOK={};BAN={};v.s='home';render();return}
-  try{await loadAll();ready=true}catch(e){loginErr='No se pudieron cargar tus datos. Revisá las reglas de Firestore y recargá. ('+(e.code||e.message)+')'}
+  clearTimeout(LWD);LWD=setTimeout(()=>{if(!ready&&!loginErr&&USER){loginErr='Está tardando más de lo normal en cargar (paso: '+(LSTEP||'inicio')+'). Revisá tu conexión y tocá Reintentar.';render()}},12000);
+  try{await loadAll();ready=true;clearTimeout(LWD);loginErr=''}catch(e){clearTimeout(LWD);loginErr='No se pudieron cargar tus datos. Revisá las reglas de Firestore y recargá. ('+(e.code||e.message)+') · paso: '+(LSTEP||'inicio')}
   v.s='home';render()};
 function doLogin(){loginErr='';FB.login().catch(e=>{loginErr='No se pudo iniciar sesión: '+(e.code||e.message);render()})}
 function doLogout(){FB.logout()}
-const loaderView=()=>`<div class="ld"><div class="ldv"><img src="icon-192.png" alt="" width="112" height="112"><video src="carga.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true" tabindex="-1" onplaying="this.parentNode.classList.add('on')" onerror="this.remove()"></video></div><h1 class="logo disp" style="margin:0 0 14px">Play<b>Stats</b></h1><div class="ldbar"></div><div class="ldp"><span>Calentando los joysticks…</span><span>Contando campeonatos…</span><span>Buscando al rey de la tabla…</span><span>Afilando el cartel rojo…</span></div></div>`;
-function loginView(){return `<h1 class="logo disp">Play<b>Stats</b></h1><p class="sub">Iniciá sesión para guardar tus torneos en la nube.</p>${loginErr?`<p class="warn" style="margin-bottom:12px">${esc(loginErr)}</p>`:''}<button class="pri" style="width:100%;min-height:52px;font-size:17px" onclick="doLogin()">Entrar con Google</button>`}
+const loaderView=()=>`<div class="ld"><div class="ldv${window.XM&&XM.on?' xmld':''}">${window.XM&&XM.on?'<img class="xml" src="logo-navidad.webp" alt="" width="270">':'<img src="icon-192.png" alt="" width="112" height="112">'}<video src="carga.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true" tabindex="-1" onplaying="this.parentNode.classList.add('on')" onerror="this.remove()"></video></div><h1 class="logo disp" style="margin:0 0 14px">Play<b>Stats</b></h1><div class="ldbar"></div><div class="ldp"><span>Calentando los joysticks…</span><span>Contando campeonatos…</span><span>Buscando al rey de la tabla…</span><span>Afilando el cartel rojo…</span></div></div>`;
+function loginView(){return `<h1 class="logo disp">Play<b>Stats</b></h1><p class="sub">Iniciá sesión para guardar tus torneos en la nube.</p>${loginErr?`<p class="warn" style="margin-bottom:12px">${esc(loginErr)}</p>`:''}${USER?`<button class="pri" style="width:100%;min-height:52px;font-size:17px" onclick="location.reload()">Reintentar</button>`:`<button class="pri" style="width:100%;min-height:52px;font-size:17px" onclick="doLogin()">Entrar con Google</button>`}`}
 setTimeout(()=>{if(!authChecked){authChecked=true;loginErr='No se pudo conectar con Firebase. Revisá tu conexión y recargá.';render()}},8000);
 const score=s=>s.c*3-s.d*2+(s.cp||0)*2;
 const sortedPlayers=(G,g)=>G.players.slice().sort((a,b)=>{const x=stat(g,a),y=stat(g,b);return score(y)-score(x)||y.c-x.c||x.d-y.d||y.t-x.t||nm(a).localeCompare(nm(b))});
@@ -2039,7 +2108,7 @@ onAuthStateChanged(auth,u=>window.onUser&&window.onUser(u));
 </script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>
 <script>(function(){
-const A=k=>'compa/'+k;
+const A=k=>(window.XM&&XM.on&&XM.skin&&/_(cara|explica|festeja|triste|piensa)\.webp$/.test(k)?'compa/xmas/':'compa/')+k;
 const CH={
 fogon:{n:'Fogón',acc:'#c58a5e',role:'El del asado',tags:['Calentito','Paciente']},
 dante:{n:'Dante',acc:'#4a4aa0',role:'El estratega',tags:['Frío','Calculador']},
@@ -2269,6 +2338,71 @@ if(!started&&typeof USER!=='undefined'&&USER&&typeof S!=='undefined'&&S){started
 if(CP.intro)setTimeout(present,450)}catch(x){}return r};
 
 
+})();
+</script><script>(function(){
+const season=()=>{const n=new Date(),m=n.getMonth();return m===11||(m===0&&n.getDate()<=6)};
+let PF={};try{PF=JSON.parse(localStorage.getItem('ps_xm')||'{}')||{}}catch(e){}
+const XM=window.XM={on:season()&&!PF.on,snow:!PF.snow,gar:!PF.gar,skin:!PF.skin,season:season()};
+const savePF=()=>{try{localStorage.setItem('ps_xm',JSON.stringify({on:!XM.on&&XM.season?1:0,snow:XM.snow?0:1,gar:XM.gar?0:1,skin:XM.skin?0:1}))}catch(e){}};
+const now=()=>new Date();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+const root=document.createElement('div');root.id='xm-root';document.body.appendChild(root);
+document.body.classList.toggle('xmas',XM.on);
+const PLAIN=s=>String(s).replace(/<[^>]*>/g,'');
+/* ---------- nieve ---------- */
+const cv=$('<canvas id="xm-snow"></canvas>');document.body.appendChild(cv);const cx=cv.getContext('2d');let fl=[],raf=0;
+const rs=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};rs();addEventListener('resize',rs);
+for(let i=0;i<70;i++)fl.push({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,s:.04+Math.random()*.09,w:Math.random()*6.28,a:.4+Math.random()*.5});
+function snow(){cancelAnimationFrame(raf);cx.clearRect(0,0,cv.width,cv.height);if(!(XM.on&&XM.snow))return;
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;const W=cv.width,H=cv.height,d=devicePixelRatio;
+const loop=()=>{cx.clearRect(0,0,W,H);fl.forEach(f=>{if(!red){f.y+=f.s/60;f.w+=.02;f.x+=Math.sin(f.w)*.0007}if(f.y>1.02){f.y=-.02;f.x=Math.random()}cx.globalAlpha=f.a;cx.fillStyle='#fff';cx.beginPath();cx.arc(f.x*W,f.y*H,f.r*d,0,6.283);cx.fill()});if(!red)raf=requestAnimationFrame(loop)};loop()}
+/* ---------- luces ---------- */
+const gar=$('<div id="xm-gar"></div>');document.body.appendChild(gar);
+function garland(){gar.innerHTML='';gar.style.display=(XM.on&&XM.gar)?'':'none';const W=innerWidth,step=34,n=Math.ceil(W/step)+1;
+let d='M0,2';for(let i=0;i<n;i++){const x0=i*step,x1=x0+step;d+=` Q${x0+step/2},${12} ${x1},2`}
+gar.innerHTML=`<svg viewBox="0 0 ${W} 20" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#1c3a2c" stroke-width="2"/></svg>`;
+const C=['#ff4d5e','#ffd24a','#4dffa6','#5bb8ff'];for(let i=0;i<n;i++){const b=document.createElement('i');b.style.left=(i*step+step/2-4.5)+'px';b.style.background=C[i%4];b.style.boxShadow=`0 0 10px ${C[i%4]}`;b.style.animationDelay=(i%4)*.35+'s';gar.appendChild(b)}}
+addEventListener('resize',garland);
+/* ---------- skins ---------- */
+function swapSkins(){document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'';const m=s.match(/^compa\/(?:xmas\/)?(\w+_(?:cara|explica|festeja|triste|piensa)\.webp)$/);if(m)i.setAttribute('src',(XM.on&&XM.skin?'compa/xmas/':'compa/')+m[1])})}
+function icons(){const on=XM.on;const f=document.querySelector('link[rel="icon"]'),a=document.querySelector('link[rel="apple-touch-icon"]');if(f)f.href=on?'icon-navidad-192.png':'icon-192.png';if(a)a.href=on?'icon-navidad-180.png':'apple-touch-icon.png'}
+function apply(){icons();document.body.classList.toggle('xmas',XM.on);snow();garland();swapSkins();try{render()}catch(e){}}
+/* ---------- cuenta regresiva ---------- */
+function target(){const n=now(),y=n.getFullYear();const xmas=new Date(y,11,25),ny=new Date(y+1,0,1);
+if(n<xmas)return{t:xmas,l:'Navidad',en:true};if(n<ny)return{t:ny,l:'Año Nuevo',en:true};return null}
+function homeCard(){const tg=target(),n=now();let body;
+if(tg){const ms=tg.t-n,d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+body=`<div class="xm-h">${d===0?'¡Es mañana!':'Faltan '+d+(d===1?' día':' días')+' para '+tg.l}</div><div class="xm-cd"><div><b>${d}</b><span>Días</span></div><div><b>${h}</b><span>Horas</span></div><div><b>${m}</b><span>Min</span></div></div>`}
+else body=`<div class="xm-h">¡Feliz año nuevo! 🎆</div>`;
+return `<div class="xm-home"><div class="xm-t">🎄 Edición navideña</div>${body}</div>`}
+function decorate(){if(!XM.on)return;const app=document.getElementById('app');if(!app)return;
+if(typeof v==='undefined'||v.s!=='home')return;if(app.querySelector('.xm-home'))return;const sub=app.querySelector('.sub');if(sub){sub.insertAdjacentHTML('afterend',homeCard());const h=app.querySelector('.xm-home');}}
+const _r=window.render;window.render=function(){const r=_r.apply(this,arguments);document.body.classList.toggle('xmas',XM.on);try{decorate()}catch(e){}return r};
+setInterval(()=>{const c=document.querySelector('.xm-home .xm-cd');if(c&&XM.on){const h=document.querySelector('.xm-home');h.outerHTML=homeCard()}},30000);
+/* ---------- bienvenida navideña ---------- */
+const KEYS=['fogon','dante','cande','facu','nahuel','cacho','mateo','axel'],NAMES={fogon:'Fogón',dante:'Dante',cande:'Cande',facu:'Facu',nahuel:'Nahuel',cacho:'Cacho',mateo:'Mateo',axel:'Axel'},ACC={fogon:'#c58a5e',dante:'#4a4aa0',cande:'#4a8ac8',facu:'#c0623a',nahuel:'#3a6a8a',cacho:'#8a5aa0',mateo:'#7a8ad0',axel:'#8a4aa0'};
+function intro(){root.querySelectorAll('.xm-intro').forEach(e=>e.remove());
+const sk=XM.skin?'compa/xmas/':'compa/';
+const sl=[`<div class="xm-sl"><div style="font-size:64px">🎄</div><div class="xm-t" style="margin:0">Edición navideña</div><div class="logo disp" style="font:700 52px/1 var(--hd);margin:0">Play<span style="color:var(--acc)">Stats</span></div><p style="font-size:16px;color:#d8e6dc;max-width:300px;margin:0">Todo se vistió para las fiestas. Hasta el 6 de enero.</p></div>`,
+`<div class="xm-sl"><div class="xm-tag">Nuevo</div><div class="xm-h" style="margin:0">Tus compañeros, de fiesta</div><div class="xm-fr">${KEYS.map(k=>`<div><span class="cp-av" style="--cpr:${ACC[k]}"><img src="${sk}${k}_cara.webp" alt=""></span>${NAMES[k]}</div>`).join('')}</div><p style="font-size:15px;color:#d8e6dc;max-width:310px;margin:0">Cambian de ropa solos mientras dure la Navidad. Después vuelven a su look de siempre.</p></div>`,
+`<div class="xm-sl"><div class="xm-tag">Nuevo</div><img class="xm-img" src="compa/xm_home.webp" alt=""><div class="xm-h" style="margin:0">Cuenta regresiva a Navidad</div><p style="font-size:15px;color:#d8e6dc;max-width:310px;margin:0">Una tarjeta en el inicio te dice cuántos días, horas y minutos faltan.</p></div>`,
+`<div class="xm-sl"><div style="font-size:56px">❄️</div><div class="xm-h" style="margin:0">Nieve y luces</div><p style="font-size:15px;color:#d8e6dc;max-width:310px;margin:0">Cae nieve suave y hay luces arriba. Se prenden del 1 de diciembre al 6 de enero. Las apagás desde el menú, en <b>Modo navideño</b>.</p></div>`];
+const N=sl.length;
+const e=$(`<div class="xm-full xm-intro"><div class="xm-col"><div style="display:flex;justify-content:flex-end;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0"><button class="cp-chip" id="xi-sk" style="min-height:44px">Saltar</button></div><div class="xm-tr" id="xi-tr">${sl.join('')}</div><div style="padding:8px 20px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px"><div id="xi-d" style="display:flex;gap:6px;justify-content:center">${sl.map(()=>'<i></i>').join('')}</div><button class="cp-btn pri" id="xi-nx" style="width:100%">Ver novedades</button></div></div></div>`);
+root.appendChild(e);const tr=e.querySelector('#xi-tr'),ds=[...e.querySelectorAll('#xi-d i')],nx=e.querySelector('#xi-nx');let cur=0;
+const up=()=>{cur=Math.round(tr.scrollLeft/tr.clientWidth);ds.forEach((d,i)=>d.style.cssText=`height:6px;border-radius:9px;transition:.2s;width:${i===cur?20:6}px;background:${i===cur?'var(--acc)':'#2c5143'}`);nx.textContent=cur===0?'Ver novedades':cur===N-1?'¡A jugar!':'Siguiente'};
+tr.addEventListener('scroll',up);up();
+nx.onclick=()=>{if(cur>=N-1)e.remove();else tr.scrollTo({left:(cur+1)*tr.clientWidth,behavior:'smooth'})};e.querySelector('#xi-sk').onclick=()=>e.remove()}
+/* ---------- menú ---------- */
+const _mp=window.menuPanel;
+window.menuPanel=function(){let h=_mp();if(!XM.season)return h;const it=(ic,l,st,fn)=>`<button class="mit" role="menuitem" onclick="${fn}"><span class="mie">${ic}</span><span class="mil">${l}${st!=null?' · '+(st?'Sí':'No'):''}</span><span class="mic">›</span></button>`;
+return h.replace('<div class="msec">Compañero</div>',`<div class="msec">Navidad</div>${it('🎄','Modo navideño',XM.on,"__xm.t('on')")}${it('❄️','Nieve',XM.snow,"__xm.t('snow')")}${it('💡','Luces',XM.gar,"__xm.t('gar')")}${it('🎅','Gorros navideños',XM.skin,"__xm.t('skin')")}<div class="msec">Compañero</div>`)};
+window.__xm={t:k=>{if(k==='on'&&!XM.season){return}XM[k]=!XM[k];savePF();apply()},intro};
+icons();snow();garland();
+let shown=false;try{shown=localStorage.getItem('ps_xm_intro')===String(new Date().getFullYear())}catch(e){}
+const tryIntro=()=>{if(shown||!XM.on||typeof v==='undefined'||v.s!=='home'||document.querySelector('.cp-full,.cp-sheet,.xm-intro')||!document.querySelector('#app .hbar'))return;shown=true;try{localStorage.setItem('ps_xm_intro',String(new Date().getFullYear()))}catch(e){}setTimeout(intro,700)};
+const _r2=window.render;window.render=function(){const r=_r2.apply(this,arguments);try{tryIntro()}catch(e){}return r};
 })();
 </script></body>
 </html>
